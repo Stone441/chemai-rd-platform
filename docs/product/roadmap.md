@@ -56,7 +56,7 @@ LLM 用于生成或解释待审假设，候选模型包括 Ridge/RF/Lolo、贝�
 
 ## 技术审查后的独立 P1 路线（规划，未开始）
 
-[PR #41 审查](https://github.com/Stone441/chemai-rd-platform/pull/41#issuecomment-6601882396)要求当前开发会话先在原分支完成 P0：初始点拒绝后的进度/终止、严格反馈验证、GP fallback 真实理由、最小运行审计及定向回归。项目管理工作不重复修改这些代码。测试报告须区分实际执行结果与历史 JVM/Lolo 验证，不能把单次报告或未完成检查升级为独立确认。
+[PR #41 审查](https://github.com/Stone441/chemai-rd-platform/pull/41#issuecomment-6601882396)提出了初始点拒绝后的进度/终止、严格反馈验证、GP fallback 真实理由、最小运行审计及定向回归等 P0 问题；对应修复已由开发会话提交到 PR #41，是否合并及验收以实际 PR 和 Project 状态为准。开发会话报告本轮 69 passed（包含 Lolo/JVM）；这一结果尚未由独立评审者重新运行确认。项目管理工作不重复修改这些代码。
 
 | 后续任务 | 规划内容与依赖 | 不代表什么 |
 |---|---|---|
