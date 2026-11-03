@@ -17,3 +17,5 @@ GitHub Project 是工作状态的唯一来源，Drive 是正式文档库，微�
 需要做事时先查找或创建 Issue，写目标、范围、验收条件、依赖及相关文档；负责人由团队实际决定。执行者把进展、阻塞原因和解除条件写在原 Issue，并更新 Project 字段。代码工作关联提交或 PR 和测试证据。发现影响其他工作时建立 Research Issue 并关联任务；决策注明选项、影响和待决策角色。未确认不得视为批准。
 
 每周花少量时间打开看板：检查上周变化、最重要的阻塞、需要哪位角色决策和下周重点，直接更新原任务，不维护第二套状态表。成员和 Agent 均遵守 AGENTS.md：Technical Verified 要有版本与测试证据；Business Accepted 由有权限的业务负责人记录。GitHub 自动关闭或合并不代表业务验收。
+
+本机已登录 GitHub CLI 时，可运行 `python3 scripts/project_summary.py` 生成只读的实时摘要；脚本不修改项目，也不自动发送或保存结果。

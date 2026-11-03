@@ -8,6 +8,9 @@
 !/pyproject.toml
 !/run_all.py
 !/run_gate2.py
+!/scripts/
+/scripts/*
+!/scripts/project_summary.py
 !/src/
 /src/*
 !/src/chem_ai_poc/
