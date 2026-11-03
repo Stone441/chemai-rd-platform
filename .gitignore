@@ -4,6 +4,29 @@
 !/AGENTS.md
 !/COLLABORATION_SETUP.md
 !/TEAM_GUIDE.md
+!/README.md
+!/pyproject.toml
+!/run_all.py
+!/run_gate2.py
+!/src/
+/src/*
+!/src/chem_ai_poc/
+/src/chem_ai_poc/*
+!/src/chem_ai_poc/*.py
+!/src/chem_ai_poc/d1/
+/src/chem_ai_poc/d1/*
+!/src/chem_ai_poc/d1/*.py
+!/tests/
+/tests/*
+!/tests/*.py
+!/data/
+/data/*
+!/data/synthetic_example/
+!/data/templates/
+/data/synthetic_example/*
+!/data/synthetic_example/*.csv
+/data/templates/*
+!/data/templates/*.csv
 # Never add local dependencies, data, databases, archives, backups, outputs,
 # credentials or environment files without a separate security review.
 .venv/
@@ -25,4 +48,3 @@ __pycache__/
 *.bak
 snapshots/
 outputs/
-data/

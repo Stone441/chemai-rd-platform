@@ -1,0 +1,5 @@
+batch_id,material_id,raw_lot_id,planned_fraction,fraction_unit,actual_amount,actual_unit
+SYN-B01,SYN-A,SYN-LOT-A,60,%,0.6,kg
+SYN-B01,SYN-B,SYN-LOT-B,0.4,1,400,g
+SYN-B02,SYN-A,,0.5,1,,
+SYN-B02,SYN-B,,50,%,,

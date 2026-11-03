@@ -1,0 +1,3 @@
+measurement_id,batch_id,property_name,value,unit,method,test_temperature,test_temperature_unit,missing_reason,source_id
+SYN-M01,SYN-B01,synthetic_score,45,1,synthetic_method,25,C,,SYN-SRC
+SYN-M02,SYN-B02,synthetic_score,,1,synthetic_method,25,C,experiment failed,SYN-SRC
