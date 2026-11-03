@@ -51,3 +51,8 @@ __pycache__/
 *.bak
 snapshots/
 outputs/
+# Reviewed product-navigation documents
+!/PROJECT_MAP.md
+!/PRODUCT_POSITIONING.md
+!/PRODUCT_ROADMAP.md
+!/POC_TECHNICAL.md
