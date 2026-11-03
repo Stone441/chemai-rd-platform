@@ -1,6 +1,6 @@
 # ChemAI 团队项目入口
 
-[项目看板](https://github.com/users/Stone441/projects/1) · [团队协作指南](TEAM_GUIDE.md) · [正式文档与证据](https://drive.google.com/file/d/14ySjAjzyG7OgnToEcd_Dhr9Mr5-jhIEw/view)
+[项目看板](https://github.com/users/Stone441/projects/1) · [团队协作指南](../../TEAM_GUIDE.md) · [正式文档与证据](https://drive.google.com/file/d/14ySjAjzyG7OgnToEcd_Dhr9Mr5-jhIEw/view)
 
 当前为 D1 第一阶段；技术验证仅使用合成数据。任务进度、负责人、阻塞及验收以项目看板为准。真实工厂数据及试点需另获授权和业务确认。以下保留原有 POC 说明。
 

@@ -2,7 +2,7 @@
 
 ChemAI 面向化工研发人员，目标是帮助团队更有依据地选择下一轮实验，减少新产品研发的试验次数、成本和周期。产品仍在验证阶段，尚无真实工厂的效果证明。
 
-[项目地图](PROJECT_MAP.md) · [产品定位](PRODUCT_POSITIONING.md) · [产品与技术路线](PRODUCT_ROADMAP.md) · [旧版 PoC 技术说明](POC_TECHNICAL.md) · [实时项目看板](https://github.com/users/Stone441/projects/1) · [正式资料与证据](https://drive.google.com/file/d/14ySjAjzyG7OgnToEcd_Dhr9Mr5-jhIEw/view)
+[项目地图](docs/system/PROJECT_MAP.md) · [产品定位](docs/product/positioning.md) · [产品与技术路线](docs/product/roadmap.md) · [旧版 PoC 技术说明](docs/technical/POC_TECHNICAL.md) · [实时项目看板](https://github.com/users/Stone441/projects/1) · [正式资料与证据](https://drive.google.com/file/d/14ySjAjzyG7OgnToEcd_Dhr9Mr5-jhIEw/view)
 
 ## 从哪个研发问题出发？
 
@@ -17,14 +17,15 @@ ChemAI 面向化工研发人员，目标是帮助团队更有依据地选择下�
 
 ```mermaid
 flowchart LR
-    A[研发目标与约束] --> B[参考样品表征<br/>或既有配方和工艺]
-    B --> C[初始假设与候选实验]
-    C --> D[工程师审核<br/>可行性与安全]
-    D --> E[执行实验与检测]
-    E --> F[记录结果、失败与来源证据]
-    F --> G[比较目标与结果<br/>更新假设或模型]
-    G --> C
-    G --> H[达到约定目标或停止条件]
+    A[竞品复刻：参考样品与表征] --> C[目标、约束与初始假设]
+    B[现有产品优化：配方与工艺] --> C
+    C --> D[实验历史与最新反馈]
+    D --> E[AI 生成或排序下一轮候选]
+    E --> F[工程师审核可行性与安全]
+    F --> G[执行实验与检测]
+    G --> H[记录结果、失败与证据]
+    H --> D
+    H --> I[达到目标或停止条件]
 ```
 
 上图是**目标工作流**，不是已实现的自动闭环。工程师负责判断、审核和实验执行；系统不直接下发生产指令。
@@ -68,4 +69,4 @@ flowchart LR
     E --> G
 ```
 
-建议下一步并行推进：一方面完成 D1 剩余合成任务；另一方面先选一个场景、定义目标和约束、设计可供工程师审核的合成闭环及对照方案，再由团队决定是否开发 MVP。真实数据处理、真实实验和试点必须先经过独立授权、工厂确认和环境准入。具体路线及待决策事项见[产品与技术路线](PRODUCT_ROADMAP.md)。
+建议下一步并行推进：一方面完成 D1 剩余合成任务；另一方面先选一个场景、定义目标和约束、设计可供工程师审核的合成闭环及对照方案，再由团队决定是否开发 MVP。真实数据处理、真实实验和试点必须先经过独立授权、工厂确认和环境准入。具体路线及待决策事项见[产品与技术路线](docs/product/roadmap.md)。
