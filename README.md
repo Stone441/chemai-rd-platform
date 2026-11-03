@@ -13,7 +13,7 @@ ChemAI 面向化工研发人员，目标是帮助团队更有依据地选择下�
 
 根据[业务范围决定](https://github.com/Stone441/chemai-rd-platform/issues/38#issuecomment-6601883509)，当前只做以上两类研发，**不考虑无参考样品、无既有配方、仅凭性能需求从零研发**，不为其配置专用 MVP、算法或流程；未来扩展须另作明确决策。**首个 MVP 已确定聚焦现有产品性能优化**，具体合成参数和工程师审核仍需评审。工厂反馈称，传统研发可能需要一至两年，近期工程师结合豆包后部分项目缩短到半年以内；这是业务反馈，尚未独立验证，也不能用于推断 ChemAI 的效果。长期希望进一步减少试错，尚无可信的实验轮次或周期承诺。
 
-合成实现位于在审 [PR #41](https://github.com/Stone441/chemai-rd-platform/pull/41)，尚未合并到 main；P0 修复由开发会话处理。后续独立的[多场景合成评估 #42](https://github.com/Stone441/chemai-rd-platform/issues/42)和[最小实验数据契约 #43](https://github.com/Stone441/chemai-rd-platform/issues/43)仍是待审技术路线，当前模拟结果不证明算法普遍胜出。
+合成实验优化原型的开发、修复和审阅记录见 [PR #41](https://github.com/Stone441/chemai-rd-platform/pull/41)（实际合并状态以 PR 为准）。后续独立的[多场景合成评估 #42](https://github.com/Stone441/chemai-rd-platform/issues/42)和[最小实验数据契约 #43](https://github.com/Stone441/chemai-rd-platform/issues/43)仍是待审技术路线，当前模拟结果不证明算法普遍胜出。
 
 ## 同一个研发优化闭环
 
