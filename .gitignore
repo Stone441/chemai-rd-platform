@@ -54,3 +54,16 @@ __pycache__/
 *.bak
 snapshots/
 outputs/
+# Reviewed documentation only; other docs stay ignored.
+!/docs/
+/docs/*
+!/docs/product/
+/docs/product/*
+!/docs/product/positioning.md
+!/docs/product/roadmap.md
+!/docs/system/
+/docs/system/*
+!/docs/system/PROJECT_MAP.md
+!/docs/technical/
+/docs/technical/*
+!/docs/technical/POC_TECHNICAL.md
