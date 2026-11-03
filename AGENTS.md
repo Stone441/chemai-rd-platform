@@ -2,7 +2,7 @@
 
 本项目管理的唯一状态来源为 [GitHub Project](https://github.com/users/Stone441/projects/1)；正式文档在 Google Drive，微信群用于沟通。项目未配置或无法访问时，应明确报告，不以本地总结冒充看板更新。
 
-每次开发前查找或创建 Issue，写明目标、范围、验收条件、依赖、相关文档。以 Issue 编号关联分支、commit、PR、测试和交付；完成后更新原 Issue 与 Project 字段，并回读确认。重要发现创建或关联 Research/Finding Issue；影响其他任务时注明依赖。决策 Issue 写明待决策角色、选项、影响和证据；Agent 不得替代授权决策者关闭业务决策。阻塞任务标 Blocked，说明原因、解除条件和依赖；不虚构负责人。
+每次开发前查找或创建 Issue，写明目标、范围、验收条件、依赖、相关文档。以 Issue 编号关联分支、commit、PR、测试和交付；完成后更新原 Issue 与 Project 字段，并回读确认。重要发现创建或关联 Research/Finding Issue；影响其他任务时建立或更新 GitHub 原生 blocked-by 依赖，并在 Issue 中说明依赖范围。决策 Issue 写明待决策角色、选项、影响和证据；Agent 不得替代授权决策者关闭业务决策。阻塞任务标 Blocked，说明原因、解除条件和依赖；不虚构负责人。
 
 工作状态与验收状态相互独立。Done 仅表示所述工作范围完成；Technical Verified 需要可追溯的具体测试、版本和结果；Business Accepted 仅由有权限的业务负责人确认并记录证据。Issue 关闭、PR 合并或测试通过均不自动构成业务验收。T05 目前仅最小合成证据结构，T09 不可仅凭旧版回归标为完整通过；真实 Excel 和试点须分别具备授权及工厂确认。不得伪造证据、扩大验收范围或将合成测试写成工业验证。
 
