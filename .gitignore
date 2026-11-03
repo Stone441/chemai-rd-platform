@@ -1,0 +1,28 @@
+# Default deny: add reviewed project files explicitly before tracking.
+/*
+!/.gitignore
+!/AGENTS.md
+!/COLLABORATION_SETUP.md
+!/TEAM_GUIDE.md
+# Never add local dependencies, data, databases, archives, backups, outputs,
+# credentials or environment files without a separate security review.
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.zip
+*.tar
+*.tar.gz
+*.bak
+snapshots/
+outputs/
+data/
