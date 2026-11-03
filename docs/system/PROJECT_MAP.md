@@ -2,7 +2,7 @@
 
 [返回项目首页](../../README.md) · [产品定位](../product/positioning.md) · [产品路线](../product/roadmap.md) · [原 PoC 技术说明](../technical/POC_TECHNICAL.md) · [GitHub Project](https://github.com/users/Stone441/projects/1)
 
-这张地图描述代码中现有的两条**独立、合成验证**的数据路径。图中实线仅表示当前代码路径；未来连接单独画在下方。它们不是已部署的工业系统，也不是已经运行的实验优化闭环。
+这张地图主要描述代码中现有的 Gate 2 和 D1 两条**独立、合成验证**的数据路径。另有与它们隔离的[合成实验优化演示](../product/synthetic_optimization_mvp.md)，使用模拟审核与反馈，不是已部署的工业系统或真实实验闭环。图中实线仅表示当前代码路径；未来连接单独画在下方。
 
 ## 一眼看懂现状
 

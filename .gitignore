@@ -19,6 +19,9 @@
 !/src/chem_ai_poc/
 /src/chem_ai_poc/*
 !/src/chem_ai_poc/*.py
+!/src/chem_ai_poc/optimization_mvp/
+/src/chem_ai_poc/optimization_mvp/*
+!/src/chem_ai_poc/optimization_mvp/*.py
 !/src/chem_ai_poc/d1/
 /src/chem_ai_poc/d1/*
 !/src/chem_ai_poc/d1/*.py
@@ -61,6 +64,7 @@ outputs/
 /docs/product/*
 !/docs/product/positioning.md
 !/docs/product/roadmap.md
+!/docs/product/synthetic_optimization_mvp.md
 !/docs/system/
 /docs/system/*
 !/docs/system/PROJECT_MAP.md
