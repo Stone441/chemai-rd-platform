@@ -4,6 +4,8 @@ ChemAI 面向化工研发人员，目标是帮助团队更有依据地选择下�
 
 [项目地图](docs/system/PROJECT_MAP.md) · [产品定位](docs/product/positioning.md) · [产品与技术路线](docs/product/roadmap.md) · [旧版 PoC 技术说明](docs/technical/POC_TECHNICAL.md) · [实时项目看板](https://github.com/users/Stone441/projects/1) · [正式资料与证据](https://drive.google.com/file/d/14ySjAjzyG7OgnToEcd_Dhr9Mr5-jhIEw/view)
 
+[Issue #40 合成实验优化演示：运行、协议与结果](docs/product/synthetic_optimization_mvp.md)。仅供软件流程演示；M0 待团队审阅，不代表真实化学或工厂验证。
+
 ## 从哪个研发问题出发？
 
 | 已确认场景 | 起点 | 目标 |
@@ -30,7 +32,7 @@ flowchart LR
     H --> I[达到目标或停止条件]
 ```
 
-上图是**目标工作流**，不是已实现的自动闭环。工程师负责判断、审核和实验执行；系统不直接下发生产指令。
+上图是**目标工作流**；独立合成演示使用模拟审核和模拟实验，尚非真实实验闭环。工程师负责判断、审核和实验执行；系统不直接下发生产指令。
 
 | 能力 | 作用 | 当前边界 |
 |---|---|---|
