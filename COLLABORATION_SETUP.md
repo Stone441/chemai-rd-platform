@@ -2,7 +2,7 @@
 
 2026-11-03 建立 [私有仓库](https://github.com/Stone441/chemai-rd-platform) 和 [私有 Project](https://github.com/users/Stone441/projects/1)。实时状态以 Project 为准；此文档是实施快照。
 
-项目字段包括工作状态、Acceptance、Work Type、Phase、Priority；负责人使用 GitHub assignee，证据、依赖、阻塞原因和解除条件记录在 Issue。视图包括 Roadmap、Task Board、Blockers & Decisions、Research & Findings、Deliverables。Roadmap 是里程碑表，不含虚构时间；后续阶段仅作路线占位。
+项目字段包括工作状态、Acceptance、Work Type、Phase、Priority；负责人使用 GitHub assignee，证据、依赖、阻塞原因和解除条件记录在 Issue。视图包括 Roadmap、Task Board、Blockers & Decisions、Research & Findings、Deliverables，以及补充的 Decisions。Blockers & Decisions 筛选 Blocked；Decisions 筛选全部 Decision，避免状态变化后遗漏决策。Roadmap 是里程碑表，不含虚构时间；后续阶段仅作路线占位。
 
 任务包含 Gate 1、Gate 2、D0-T、D1 T00–T11、F01–F13 以及 D2–D5。历史范围只代表技术验证；T05 部分实现，T09 的完整验收待核验，T10、T11 受授权和准入阻塞。[D1 实施证据](https://drive.google.com/file/d/10yEYKRilcYB6DaQzq8sCWBea0QBhr9iG/view)记录 41 passed、0 skipped，仅为合成软件测试。
 

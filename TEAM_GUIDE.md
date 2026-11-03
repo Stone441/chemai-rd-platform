@@ -6,7 +6,7 @@ GitHub Project 是工作状态的唯一来源，Drive 是正式文档库，微�
 
 - **Roadmap**：查看项目阶段与技术里程碑；不以日期虚构开发承诺。
 - **Task Board**：按状态查看任务，点击条目可看负责人、依赖、验收要求和证据。未指派表示尚未分配。
-- **Blockers & Decisions**：查看等待授权或工厂确认的事项、影响和解除条件。
+- **Blockers & Decisions**：查看当前 Blocked 的事项、影响和解除条件；**Decisions**：查看所有决策事项，包括不再处于 Blocked 的事项。
 - **Research & Findings**：查看技术发现与相关任务。
 - **Deliverables**：查看已完成工作范围及其证据。Done 只是工作完成，不等于工厂接受；Acceptance 单独记录。
 
