@@ -71,3 +71,18 @@ outputs/
 !/docs/technical/
 /docs/technical/*
 !/docs/technical/POC_TECHNICAL.md
+# Issue #43: reviewed collection specification, blank template and synthetic fixture only.
+!/docs/collection/
+/docs/collection/*
+!/docs/collection/README.md
+!/docs/collection/factory-guide.md
+!/docs/collection/fields.md
+!/docs/collection/contract.md
+!/docs/collection/review.md
+!/docs/collection/verification.md
+!/data/rd_collection_v01/
+/data/rd_collection_v01/*
+!/data/rd_collection_v01/schema.json
+!/data/rd_collection_v01/synthetic.json
+!/data/rd_collection_v01/template.zh.xlsx
+!/data/rd_collection_v01/example.zh.xlsx

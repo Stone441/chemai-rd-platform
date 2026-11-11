@@ -6,6 +6,8 @@ ChemAI 面向化工研发人员，目标是帮助团队更有依据地选择下�
 
 [Issue #40 合成实验优化演示：运行、协议与结果](docs/product/synthetic_optimization_mvp.md)。仅供软件流程演示；M0 待团队审阅，不代表真实化学或工厂验证。
 
+[Issue #43 首批研发数据标准与采集包 v0.1](docs/collection/README.md)提供专业审查和工厂采集两个入口，含中文模板及完整合成示例。
+
 ## 从哪个研发问题出发？
 
 | 已确认场景 | 起点 | 目标 |
