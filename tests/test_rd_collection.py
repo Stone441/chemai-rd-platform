@@ -46,8 +46,9 @@ def test_projections_and_source_chain(bundle):
     ("step", "R1-S1", "planned_step_id", "R2-S1"),
     ("charge", "R1-C1", "planned_charge_id", "C2"),
     ("run", "R1", "evidence_id", "absent-source"),
+    ("run", "R1", "started_at", AFTER),
 ])
-def test_broken_references_fail(bundle, kind, row_id, field, value):
+def test_invalid_record_fails(bundle, kind, row_id, field, value):
     row = next(r for r in bundle["rows"] if (r["kind"], r["id"]) == (kind, row_id))
     row[field] = value
     with pytest.raises(ValueError):
@@ -67,6 +68,22 @@ def test_correction_and_withdrawal_replay(bundle):
     after, _ = project(bundle, SCHEMA, AFTER)
     assert [x["run_id"] for x in after["observations"]] == ["R6"]
     assert project(bundle, SCHEMA, CUTOFF)[0] == before
+
+
+def test_late_plan_correction_does_not_hide_execution_deviation(bundle):
+    planned_charge = next(r for r in bundle["rows"] if r["id"] == "C2")
+    bundle["rows"].append(dict(
+        planned_charge, revision=2, amount=4, available_at=AFTER, evidence_id="fix",
+        change_reason="事后修订计划投料",
+    ))
+    before, _ = project(bundle, SCHEMA, CUTOFF)
+    after, context = project(bundle, SCHEMA, AFTER)
+    before_exclusions = {r["run_id"]: r["reasons"] for r in before["excluded"]}
+    after_exclusions = {r["run_id"]: r["reasons"] for r in after["excluded"]}
+    assert "charge_deviation_or_unknown" in before_exclusions["R5"]
+    assert "frozen_plan_unavailable_or_revised" in after_exclusions["R5"]
+    assert all(r["run_id"] != "R5" for r in after["observations"])
+    assert any(r["id"] == "C2" and r["revision"] == 2 for r in context["facts"]["charge"])
 
 
 def test_replication_reference_and_hypothesis_are_not_training_targets(bundle):

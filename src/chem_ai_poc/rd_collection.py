@@ -138,6 +138,8 @@ def _validate_view(view, schema):
             plan = view["plan", row["plan_id"]]
             if timestamp(row["started_at"]) < timestamp(plan["frozen_at"]):
                 raise ValueError("run starts before plan freeze")
+            if timestamp(row["started_at"]) > timestamp(row["available_at"]):
+                raise ValueError("actual run cannot be available before it starts")
             if row["status"] == "failed" and not row.get("reason"):
                 raise ValueError("failed run needs reason")
         if kind == "target" and row["role"].endswith("_bound") != ("threshold" in row):
@@ -177,6 +179,22 @@ def _unique(keys, key):
     keys.add(key)
 
 
+def _plan_inputs(view, plan_id):
+    steps = {
+        key: row for key, row in view.items()
+        if key[0] == "step" and row["plan_id"] == plan_id and not row.get("run_id")
+    }
+    charges = {
+        key: row for key, row in view.items()
+        if key[0] == "charge" and ("step", row["step_id"]) in steps
+    }
+    materials = {
+        ("material", row["material_id"]): view["material", row["material_id"]]
+        for row in charges.values()
+    }
+    return steps | charges | materials
+
+
 def project(bundle, schema, cutoff):
     """Produce both example outputs from exactly the same cutoff view."""
     validate(bundle, schema)
@@ -197,11 +215,27 @@ def project(bundle, schema, cutoff):
         return tuple(row[k] for k in ("seq", "material_id", "amount", "unit", "basis"))
 
     accepted, excluded = [], []
+    history_views = {}
+
+    def view_at(instant):
+        if instant not in history_views:
+            history_views[instant] = visible(bundle["rows"], instant)
+        return history_views[instant]
+
     for run in by_kind["run"]:
         planned = [s for s in by_kind["step"] if s["plan_id"] == run["plan_id"] and not s.get("run_id")]
         actual = [s for s in by_kind["step"] if s.get("run_id") == run["id"]]
         counterparts = {s.get("planned_step_id"): s for s in actual}
         reasons = []
+        plan_key = ("plan", run["plan_id"])
+        plan_at_start = view_at(run["started_at"]).get(plan_key)
+        if plan_at_start is None:
+            reasons.append("frozen_plan_unavailable_or_revised")
+        else:
+            frozen_view = view_at(plan_at_start["frozen_at"])
+            if (frozen_view.get(plan_key) != view[plan_key]
+                    or _plan_inputs(frozen_view, run["plan_id"]) != _plan_inputs(view, run["plan_id"])):
+                reasons.append("frozen_plan_unavailable_or_revised")
         if run["status"] != "completed":
             reasons.append("failed_execution")
         if not planned or len(actual) != len(planned) or set(counterparts) != {s["id"] for s in planned}:
@@ -255,7 +289,7 @@ def project(bundle, schema, cutoff):
             excluded.append({"run_id": run["id"], "reasons": sorted(set(reasons)), "lineage": lineage(run)})
         else:
             accepted.append({"run_id": run["id"], "replicate_group": run["group"], "inputs": inputs, "outputs": outputs})
-    versions = {"schema": schema["version"], "schema_sha256": digest(schema), "projection": "synthetic-g-v0.1",
+    versions = {"schema": schema["version"], "schema_sha256": digest(schema), "projection": "synthetic-g-v0.1.1",
                 "as_of": cutoff, "visible_records_sha256": digest(by_kind)}
     numeric = {"data_kind": bundle["data_kind"], "versions": versions,
                "observations": accepted, "excluded": excluded}
