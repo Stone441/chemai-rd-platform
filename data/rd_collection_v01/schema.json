@@ -1,0 +1,430 @@
+{
+  "version": "0.1",
+  "common": {
+    "id": {
+      "zh": "记录编号",
+      "type": "text",
+      "required": true
+    },
+    "revision": {
+      "zh": "记录修订",
+      "type": "integer",
+      "required": true
+    },
+    "effective_at": {
+      "zh": "生效时间",
+      "type": "time",
+      "required": true
+    },
+    "available_at": {
+      "zh": "可用时间",
+      "type": "time",
+      "required": true
+    },
+    "action": {
+      "zh": "操作类型",
+      "type": "record|withdraw",
+      "required": true
+    },
+    "change_reason": {
+      "zh": "修订原因",
+      "type": "text",
+      "required": false
+    },
+    "evidence_id": {
+      "zh": "来源证据编号",
+      "type": "@evidence",
+      "required": true
+    }
+  },
+  "groups": {
+    "evidence": {
+      "sheet": "证据索引",
+      "owner": "资料管理员",
+      "source": "原件登记",
+      "fields": {
+        "source_ref": {
+          "zh": "原件编号",
+          "type": "text",
+          "required": true
+        },
+        "locator": {
+          "zh": "原件定位",
+          "type": "text",
+          "required": true
+        },
+        "note": {
+          "zh": "来源说明",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "project": {
+      "sheet": "研发任务",
+      "owner": "研发工程师",
+      "source": "研发需求单",
+      "fields": {
+        "mode": {
+          "zh": "业务类型",
+          "type": "optimization|replication",
+          "required": true
+        },
+        "baseline_ref": {
+          "zh": "既有配方版本",
+          "type": "text",
+          "required": false
+        },
+        "title": {
+          "zh": "任务名称",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "material": {
+      "sheet": "原料版本",
+      "owner": "主数据审核人",
+      "source": "D1批准记录及规格",
+      "fields": {
+        "revision_ref": {
+          "zh": "批准版本引用",
+          "type": "text",
+          "required": true
+        },
+        "approval_ref": {
+          "zh": "审核决定引用",
+          "type": "text",
+          "required": true
+        },
+        "label": {
+          "zh": "原料标签",
+          "type": "text",
+          "required": true
+        },
+        "approved_at": {
+          "zh": "批准时间",
+          "type": "time",
+          "required": true
+        }
+      }
+    },
+    "method": {
+      "sheet": "检测方法",
+      "owner": "检测负责人",
+      "source": "SOP及仪器记录",
+      "fields": {
+        "method_ref": {
+          "zh": "方法版本引用",
+          "type": "text",
+          "required": true
+        },
+        "metric": {
+          "zh": "指标",
+          "type": "text",
+          "required": true
+        },
+        "unit": {
+          "zh": "结果单位",
+          "type": "text",
+          "required": true
+        },
+        "conditions": {
+          "zh": "方法及条件",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "target": {
+      "sheet": "目标约束",
+      "owner": "研发工程师",
+      "source": "目标及约束签认",
+      "fields": {
+        "method_id": {
+          "zh": "检测方法编号",
+          "type": "@method",
+          "required": true
+        },
+        "role": {
+          "zh": "目标角色",
+          "type": "maximize|minimize|lower_bound|upper_bound",
+          "required": true
+        },
+        "threshold": {
+          "zh": "指标阈值",
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "plan": {
+      "sheet": "实验方案",
+      "owner": "研发工程师",
+      "source": "已定稿方案",
+      "fields": {
+        "label": {
+          "zh": "方案名称",
+          "type": "text",
+          "required": true
+        },
+        "formulation_ref": {
+          "zh": "配方版本",
+          "type": "text",
+          "required": true
+        },
+        "frozen_at": {
+          "zh": "冻结时间",
+          "type": "time",
+          "required": true
+        }
+      }
+    },
+    "step": {
+      "sheet": "工艺步骤",
+      "owner": "研发或实验工程师",
+      "source": "方案或实验记录",
+      "fields": {
+        "plan_id": {
+          "zh": "方案编号",
+          "type": "@plan",
+          "required": true
+        },
+        "run_id": {
+          "zh": "执行编号",
+          "type": "@run",
+          "required": false
+        },
+        "planned_step_id": {
+          "zh": "对应计划步骤",
+          "type": "@step",
+          "required": false
+        },
+        "seq": {
+          "zh": "步骤顺序",
+          "type": "integer",
+          "required": true
+        },
+        "operation": {
+          "zh": "操作",
+          "type": "text",
+          "required": true
+        },
+        "condition": {
+          "zh": "工艺条件",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "charge": {
+      "sheet": "分次投料",
+      "owner": "研发或实验工程师",
+      "source": "方案或称量记录",
+      "fields": {
+        "step_id": {
+          "zh": "步骤编号",
+          "type": "@step",
+          "required": true
+        },
+        "material_id": {
+          "zh": "原料版本行号",
+          "type": "@material",
+          "required": true
+        },
+        "planned_charge_id": {
+          "zh": "对应计划投料",
+          "type": "@charge",
+          "required": false
+        },
+        "seq": {
+          "zh": "步内投料顺序",
+          "type": "integer",
+          "required": true
+        },
+        "amount": {
+          "zh": "投料数值",
+          "type": "number",
+          "required": true
+        },
+        "unit": {
+          "zh": "原始单位",
+          "type": "text",
+          "required": true
+        },
+        "basis": {
+          "zh": "配比或计量基准",
+          "type": "text",
+          "required": true
+        },
+        "lot_ref": {
+          "zh": "实际批号",
+          "type": "text",
+          "required": false
+        }
+      }
+    },
+    "run": {
+      "sheet": "实验执行",
+      "owner": "实验工程师",
+      "source": "实验台账",
+      "fields": {
+        "plan_id": {
+          "zh": "方案编号",
+          "type": "@plan",
+          "required": true
+        },
+        "group": {
+          "zh": "重复实验组",
+          "type": "text",
+          "required": true
+        },
+        "started_at": {
+          "zh": "开始时间",
+          "type": "time",
+          "required": true
+        },
+        "status": {
+          "zh": "执行状态",
+          "type": "completed|failed",
+          "required": true
+        },
+        "reason": {
+          "zh": "失败原因",
+          "type": "text",
+          "required": false
+        }
+      }
+    },
+    "sample": {
+      "sheet": "样品",
+      "owner": "样品管理员",
+      "source": "留样或参考样品登记",
+      "fields": {
+        "run_id": {
+          "zh": "执行编号",
+          "type": "@run",
+          "required": false
+        },
+        "role": {
+          "zh": "样品类型",
+          "type": "product|reference",
+          "required": true
+        },
+        "label": {
+          "zh": "样品名称",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "measurement": {
+      "sheet": "检测结果",
+      "owner": "检测工程师",
+      "source": "检测报告",
+      "fields": {
+        "sample_id": {
+          "zh": "样品编号",
+          "type": "@sample",
+          "required": true
+        },
+        "method_id": {
+          "zh": "方法编号",
+          "type": "@method",
+          "required": true
+        },
+        "status": {
+          "zh": "测量状态",
+          "type": "observed|missing|failed|censored",
+          "required": true
+        },
+        "value": {
+          "zh": "原始结果数值",
+          "type": "number",
+          "required": false
+        },
+        "unit": {
+          "zh": "结果单位",
+          "type": "text",
+          "required": false
+        },
+        "reason": {
+          "zh": "缺失失败或删失说明",
+          "type": "text",
+          "required": false
+        }
+      }
+    },
+    "hypothesis": {
+      "sheet": "待验证假设",
+      "owner": "研发工程师",
+      "source": "技术讨论及表征",
+      "fields": {
+        "sample_id": {
+          "zh": "参考样品编号",
+          "type": "@sample",
+          "required": false
+        },
+        "text": {
+          "zh": "假设内容",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "suggestion": {
+      "sheet": "模型建议",
+      "owner": "建议生成方",
+      "source": "建议运行记录",
+      "fields": {
+        "plan_id": {
+          "zh": "方案编号",
+          "type": "@plan",
+          "required": true
+        },
+        "producer": {
+          "zh": "生成方与版本",
+          "type": "text",
+          "required": true
+        },
+        "text": {
+          "zh": "建议与依据",
+          "type": "text",
+          "required": true
+        }
+      }
+    },
+    "decision": {
+      "sheet": "人工决定",
+      "owner": "决策人",
+      "source": "审批或复盘记录",
+      "fields": {
+        "run_id": {
+          "zh": "反馈实验编号",
+          "type": "@run",
+          "required": false
+        },
+        "suggestion_id": {
+          "zh": "建议编号",
+          "type": "@suggestion",
+          "required": false
+        },
+        "next_plan_id": {
+          "zh": "下一轮方案",
+          "type": "@plan",
+          "required": false
+        },
+        "actor": {
+          "zh": "决定人",
+          "type": "text",
+          "required": true
+        },
+        "text": {
+          "zh": "决定及理由",
+          "type": "text",
+          "required": true
+        }
+      }
+    }
+  }
+}
