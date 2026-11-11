@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.1-rc.1",
   "common": {
     "id": {
       "zh": "记录编号",
@@ -14,10 +14,10 @@
     "effective_at": {
       "zh": "生效时间",
       "type": "time",
-      "required": true
+      "required": false
     },
     "available_at": {
-      "zh": "可用时间",
+      "zh": "系统可用时间",
       "type": "time",
       "required": true
     },
@@ -35,6 +35,31 @@
       "zh": "来源证据编号",
       "type": "@evidence",
       "required": true
+    },
+    "recorded_at": {
+      "zh": "原记录形成时间",
+      "type": "time",
+      "required": false
+    },
+    "entered_at": {
+      "zh": "系统录入时间",
+      "type": "time",
+      "required": true
+    },
+    "reviewed_at": {
+      "zh": "审核时间",
+      "type": "time",
+      "required": false
+    },
+    "known_at": {
+      "zh": "可证实已知时间",
+      "type": "time",
+      "required": false
+    },
+    "time_note": {
+      "zh": "时间原文或未知说明",
+      "type": "text",
+      "required": false
     }
   },
   "groups": {
@@ -133,6 +158,11 @@
           "zh": "方法及条件",
           "type": "text",
           "required": true
+        },
+        "method_change": {
+          "zh": "方法变更类别",
+          "type": "replacement|description_correction",
+          "required": false
         }
       }
     },
@@ -142,7 +172,7 @@
       "source": "目标及约束签认",
       "fields": {
         "method_id": {
-          "zh": "检测方法编号",
+          "zh": "方法编号",
           "type": "@method",
           "required": true
         },
@@ -155,6 +185,11 @@
           "zh": "指标阈值",
           "type": "number",
           "required": false
+        },
+        "method_revision": {
+          "zh": "方法记录修订号",
+          "type": "integer",
+          "required": true
         }
       }
     },
@@ -176,7 +211,7 @@
         "frozen_at": {
           "zh": "冻结时间",
           "type": "time",
-          "required": true
+          "required": false
         }
       }
     },
@@ -211,8 +246,13 @@
           "required": true
         },
         "condition": {
-          "zh": "工艺条件",
+          "zh": "工艺条件原文",
           "type": "text",
+          "required": false
+        },
+        "condition_coverage": {
+          "zh": "条件结构化覆盖",
+          "type": "structured|none|incomplete",
           "required": true
         }
       }
@@ -232,6 +272,11 @@
           "type": "@material",
           "required": true
         },
+        "material_raw": {
+          "zh": "原料原名或牌号",
+          "type": "text",
+          "required": false
+        },
         "planned_charge_id": {
           "zh": "对应计划投料",
           "type": "@charge",
@@ -245,20 +290,30 @@
         "amount": {
           "zh": "投料数值",
           "type": "number",
-          "required": true
+          "required": false
         },
         "unit": {
           "zh": "原始单位",
           "type": "text",
-          "required": true
+          "required": false
         },
         "basis": {
           "zh": "配比或计量基准",
           "type": "text",
-          "required": true
+          "required": false
         },
         "lot_ref": {
           "zh": "实际批号",
+          "type": "text",
+          "required": false
+        },
+        "raw_amount": {
+          "zh": "投料原始表达",
+          "type": "text",
+          "required": false
+        },
+        "missing_reason": {
+          "zh": "投料缺项说明",
           "type": "text",
           "required": false
         }
@@ -282,7 +337,7 @@
         "started_at": {
           "zh": "开始时间",
           "type": "time",
-          "required": true
+          "required": false
         },
         "status": {
           "zh": "执行状态",
@@ -351,6 +406,36 @@
         "reason": {
           "zh": "缺失失败或删失说明",
           "type": "text",
+          "required": false
+        },
+        "method_revision": {
+          "zh": "方法记录修订号",
+          "type": "integer",
+          "required": true
+        },
+        "occurred_at": {
+          "zh": "实际检测时间",
+          "type": "time",
+          "required": false
+        },
+        "raw_result": {
+          "zh": "原始结果表达",
+          "type": "text",
+          "required": false
+        },
+        "qualifier": {
+          "zh": "限值限定符",
+          "type": "<|<=|>|>=",
+          "required": false
+        },
+        "limit_value": {
+          "zh": "检测限数值",
+          "type": "number",
+          "required": false
+        },
+        "repeat_of": {
+          "zh": "复测关联编号",
+          "type": "@measurement",
           "required": false
         }
       }
@@ -423,6 +508,63 @@
           "zh": "决定及理由",
           "type": "text",
           "required": true
+        }
+      }
+    },
+    "parameter": {
+      "sheet": "工艺参数",
+      "owner": "研发或实验工程师，技术侧映射参数键",
+      "source": "方案、操作记录或仪器记录",
+      "fields": {
+        "step_id": {
+          "zh": "所属步骤编号",
+          "type": "@step",
+          "required": true
+        },
+        "phase": {
+          "zh": "计划或实际",
+          "type": "planned|actual",
+          "required": true
+        },
+        "parameter_key": {
+          "zh": "参数定义版本键",
+          "type": "text",
+          "required": false
+        },
+        "label": {
+          "zh": "参数原名",
+          "type": "text",
+          "required": true
+        },
+        "raw": {
+          "zh": "参数原始表达",
+          "type": "text",
+          "required": true
+        },
+        "unit": {
+          "zh": "原始单位",
+          "type": "text",
+          "required": false
+        },
+        "value": {
+          "zh": "参数数值",
+          "type": "number",
+          "required": false
+        },
+        "min_value": {
+          "zh": "范围下界",
+          "type": "number",
+          "required": false
+        },
+        "max_value": {
+          "zh": "范围上界",
+          "type": "number",
+          "required": false
+        },
+        "reason": {
+          "zh": "未结构化说明",
+          "type": "text",
+          "required": false
         }
       }
     }

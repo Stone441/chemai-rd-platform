@@ -1,17 +1,23 @@
-# 首批研发数据标准与采集包 v0.1
+# ChemAI 首批研发数据标准与采集包 v0.1
 
-面向工厂研发、实验和检测人员。先按[资料索取与整理指南](factory-guide.md)找一条既有产品优化过程，再用[中文空模板](../../data/rd_collection_v01/template.zh.xlsx)录入新增记录。[完整合成示例](../../data/rd_collection_v01/example.zh.xlsx)演示填写方式。所有示例原料、数值、工艺与凭证编号均为虚构。
+**专业审查候选版｜Schema `0.1-rc.1`｜示例均为 SYNTHETIC。**
 
-- [字段字典](fields.md)供填表和人工映射，机器可读字段定义位于 [schema.json](../../data/rd_collection_v01/schema.json)。
-- [契约、准入及映射](contract.md)解释版本、截止时间、数值投影、LLM 上下文和现有系统的衔接。
-- [合成标准记录](../../data/rd_collection_v01/synthetic.json)是工作簿和两种输出的共同数据源。v0.1 提供结构化 JSON 校验和投影，历史文件和填好的工作簿由技术人员依据字典人工映射。
+| 谁在使用 | 从哪里开始 | 要完成什么 |
+|---|---|---|
+| 数据结构审查者 | [专业审查导读和意见表](review.md) | 核对记录粒度、关联、版本、来源和采集负担，记录问题及影响 |
+| 工厂研发、实验及检测人员 | [首批资料索取与填写指南](factory-guide.md) | 选一条现有产品优化过程，找出可对应的方案、执行及检测资料 |
+| 技术侧与资料管理员 | [字段字典](fields.md) · [契约和准入](contract.md) · [验证记录](verification.md) | 将受权资料映射为候选，核对证据、版本与时间，再按用途生成输出 |
 
-从仓库根目录运行以下命令，使用一个尚未存在的输出目录。
+[中文空模板](../../data/rd_collection_v01/template.zh.xlsx) · [完整合成填写示例](../../data/rd_collection_v01/example.zh.xlsx) · [合成标准记录](../../data/rd_collection_v01/synthetic.json) · [机器字段规范](../../data/rd_collection_v01/schema.json)
+
+首批走查优先现有产品性能优化。竞品复刻沿用同一结构，分别登记参考样品、表征事实和待验证假设。采集和技术验证均与具体算法无关。本候选版提供中文人工采集、结构化合成记录校验、数值示例和带来源的上下文。真实资料的接收及使用须独立授权，模型输出和工厂业务口径须由相应人员核验。
+
+在仓库根目录运行以下命令，输出目录应尚未存在。压缩包附带两种输出的同源示例，可直接阅读。
 
 ```bash
 PYTHONPATH=src python -m chem_ai_poc.rd_collection \
   data/rd_collection_v01/schema.json data/rd_collection_v01/synthetic.json \
-  --cutoff 2026-11-05T23:59:00Z --output /tmp/chemai-43-example
+  --policy decision_replay --cutoff 2026-11-05T23:59:00Z --output /tmp/chemai-43-rc1
 ```
 
-输出为 `numeric_snapshot.json` 和 `llm_context.json`。同一截止时间回放得到相同的数值快照散列。把截止时间改为 `2026-11-07T00:00:00Z` 并更换输出目录，可观察 X1 从 0.76 更正到 0.79。截止前快照仍采用 0.76。两份输出均由本地程序生成，无模型调用。
+两种用途由 `--policy decision_replay|retrospective` 明示。后续更正可在更晚截止点看到，原截止点仍返回原记录。上一版证据及复现入口见[验证记录](verification.md)。

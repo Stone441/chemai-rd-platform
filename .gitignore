@@ -78,6 +78,8 @@ outputs/
 !/docs/collection/factory-guide.md
 !/docs/collection/fields.md
 !/docs/collection/contract.md
+!/docs/collection/review.md
+!/docs/collection/verification.md
 !/data/rd_collection_v01/
 /data/rd_collection_v01/*
 !/data/rd_collection_v01/schema.json
