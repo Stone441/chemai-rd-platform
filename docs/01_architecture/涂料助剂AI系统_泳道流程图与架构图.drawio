@@ -1,0 +1,288 @@
+<mxfile host="app.diagrams.net" agent="Gemini Architect" pages="2">
+  <diagram id="overview-level1" name="01_系统全景总览图（10秒看懂）">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ov_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1a202c;" value="涂料助剂 AI 研发系统：全景架构总览（Level 1）" vertex="1">
+          <mxGeometry height="40" width="760" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#4a5568;" value="双入口研发工作流（对标复刻 vs. 配方优化） + 企业级共享资产库" vertex="1">
+          <mxGeometry height="25" width="760" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f0f7ff;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;spacingTop=10;" value="研发任务入口（二选一）" vertex="1">
+          <mxGeometry height="470" width="310" x="40" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_ea" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;strokeWidth=1.5;" value="入口 A：对标产品复刻&#xa;（无自有配方起点）&#xa;&#xa;• 必选：性能目标、检测解析报告/图谱、原料与设备限制&#xa;• 可选：竞品 TDS / MSDS、实物性状观察" vertex="1">
+          <mxGeometry height="175" width="260" x="65" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;strokeWidth=1.5;" value="入口 B：已有配方优化&#xa;（有历史实验起点）&#xa;&#xa;• 必选：性能目标与调整范围、基准配方、实际工艺、历史测试结果&#xa;• 可选：原料批次 COA、历史失败异常记录" vertex="1">
+          <mxGeometry height="175" width="260" x="65" y="399" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#fffdf0;strokeColor=#d6b656;fontStyle=1;fontSize=14;spacingTop=10;" value="核心闭环研发引擎（M1 → M8）" vertex="1">
+          <mxGeometry height="470" width="484" x="412" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="1. 数据接入、AI核验与人工确认（M1–M2）&#xa;表单录入 / 解析报告AI交叉查错并左右对照核对" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="2. AI 证据检索与方案生成（M3–M4）&#xa;检索企业实测与文献 → LLM Agent 输出结构化方案卡" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;" value="3. 确定性规则校验 + 工程师锁定（M5–M6）&#xa;程序拦截单位/用量/引用错误 → 人工审核锁定执行 Spec" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=13;fontStyle=1;" value="4. 真实实验与结果复盘（M7–M8）&#xa;助剂制备 → 涂料应用制样 → 性能测试 → 差异分析与下轮建议" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="499" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f9f5fc;strokeColor=#9673a6;fontStyle=1;fontSize=14;spacingTop=10;" value="企业级共享资产库（跨项目复用 / 租户隔离）" vertex="1">
+          <mxGeometry height="470" width="360" x="1006" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="原料主档与结构化规格库（KV规格 + 批次）" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="对标竞品与文档证据切片库（TDS/SDS/RAG）" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="261" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="基础应用体系（母批涂料）库（一键复用）" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a4" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="配方与工艺库（Spec 计划与 Run 实测分离）" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="测试方法与实测结果库（带版本 / 区分0与未测）" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="507" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_v3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=2;" value="V3 远期护城河演进层（预留接口）：积累 50+ 同体系结构化实测数据后，接入小样本概率预测模型（Lolo / UQ 误差棒）与贝叶斯多目标寻优，作为 Tool 供 Agent 调用" vertex="1">
+          <mxGeometry height="60" width="1325" x="41" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="oe1" edge="1" parent="1" source="ov_ea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=2;" target="ov_c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370.3" y="276.5" />
+              <mxPoint x="370.3" y="221.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe2" edge="1" parent="1" source="ov_eb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" target="ov_c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390.3" y="486.5" />
+              <mxPoint x="390.3" y="221" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe3" edge="1" parent="1" source="ov_c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe4" edge="1" parent="1" source="ov_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe5" edge="1" parent="1" source="ov_c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe6" edge="1" parent="1" source="ov_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.8;dashed=1;fontSize=12;" target="ov_c2" value="下轮迭代">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="439.7" y="536.5" />
+              <mxPoint x="439.7" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe7" edge="1" parent="1" source="ov_grp2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=2;startArrow=classic;endArrow=classic;fontSize=12;" target="ov_grp3" value="读写沉淀">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="swimlane-level2" name="02_端到端4泳道业务流程图">
+    <mxGraphModel dx="1640" dy="1019" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1660" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a202c;" value="涂料助剂 AI 研发系统：端到端 4 泳道业务流程图（Level 2）" vertex="1">
+          <mxGeometry height="35" width="900" x="30" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="泳道 1&#xa;涂料研发工程师&#xa;(决策与实验)" vertex="1">
+          <mxGeometry height="215" width="1590" x="30" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e1a" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2b6cb0;strokeWidth=1.5;fontSize=11;fontStyle=1;" value="入口 A：对标产品复刻（二选一）&#xa;必选：目标 + 解析报告/图谱 + 限制&#xa;可选：竞品 TDS / MSDS" vertex="1">
+          <mxGeometry height="80" width="215" x="75" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e1b" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=1.5;fontSize=11;fontStyle=1;" value="入口 B：已有配方优化（二选一）&#xa;必选：目标 + 基准配方 + 工艺 + 结果&#xa;可选：原料批次 COA / 异常记录" vertex="1">
+          <mxGeometry height="80" width="215" x="75" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" value="核对 AI 提取结果&#xa;左看原件PDF / 右改提取字段&#xa;区分: 供应商声明 / 实测 / 假设" vertex="1">
+          <mxGeometry height="85" width="205" x="345" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="审核方案并锁定&#xa;评估化学合理性与工艺可行性&#xa;清除阻断项 → 锁定 Spec" vertex="1">
+          <mxGeometry height="85" width="200" x="865" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" value="实验室真实执行&#xa;助剂制备(表3) → 加入基础涂料&#xa;制样(表4) → 性能测试(表6)" vertex="1">
+          <mxGeometry height="85" width="205" x="1115" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e6f0ff;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="迭代决策&#xa;继续下轮 / 补验 / 归档" vertex="1">
+          <mxGeometry height="100" width="180" x="1370" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" value="泳道 2&#xa;Web 前端工作台&#xa;(交互界面)" vertex="1">
+          <mxGeometry height="185" width="1590" x="30" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M1/M2 项目与数据录入台&#xa;复刻: 上传解析报告/图谱(必)及TDS(选)&#xa;优化: 选基准实验或填配方表单&#xa;一键引用基础涂料母批" vertex="1">
+          <mxGeometry height="95" width="215" x="75" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M2 左右对照核对页&#xa;左半屏: PDF 原件/页码高亮&#xa;右半屏: AI 预填的结构化表单&#xa;(标黄模糊项等待人工确认)" vertex="1">
+          <mxGeometry height="95" width="205" x="345" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M6 候选方案卡评审页&#xa;高亮相对基准改动 / 溯源证据&#xa;编辑、退回修改或确认锁定" vertex="1">
+          <mxGeometry height="95" width="200" x="865" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M7 实验实测录入页&#xa;从确认 Spec 一键复制草稿&#xa;仅改实际偏差 / 记录失败异常" vertex="1">
+          <mxGeometry height="95" width="205" x="1115" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="泳道 3&#xa;AI Agent 与&#xa;确定性规则引擎" vertex="1">
+          <mxGeometry height="220" width="1590" x="30" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M2-B 多模态解析与双重核验&#xa;提取检测报告/图谱及TDS/MSDS&#xa;AI交叉查错(标记报告明显异常)&#xa;自动预填表单，不脑补未知组成" vertex="1">
+          <mxGeometry height="100" width="215" x="75" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M3 混合证据检索&#xa;SQL 查授权企业实测 +&#xa;RAG 查 TDS / 文献 / 专利&#xa;(强制按企业租户隔离)" vertex="1">
+          <mxGeometry height="100" width="205" x="359" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="M4 大模型 Agent 三步生成&#xa;A. 理解项目与缺项&#xa;B. 证据分析与假设标注&#xa;C. 输出9字段结构化方案卡" vertex="1">
+          <mxGeometry height="100" width="205" x="605" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" value="M5 确定性程序校验引擎&#xa;校验单位/计量基准/用量范围&#xa;工艺边界/来源ID真实性&#xa;(最多自动修订2次)" vertex="1">
+          <mxGeometry height="100" width="200" x="865" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M8 差异对比与轮次复盘&#xa;程序计算可比指标差值&#xa;AI 评估假设成立与否&#xa;生成下一轮实验建议" vertex="1">
+          <mxGeometry height="100" width="190" x="1365" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" value="泳道 4&#xa;企业独立资产库&#xa;与项目数据库" vertex="1">
+          <mxGeometry height="215" width="1590" x="30" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="原料主档 + KV规格表 + 批次库&#xa;(拆解规格文本/区分商品与有效量)&#xa;对标竞品与文档证据切片库" vertex="1">
+          <mxGeometry height="115" width="215" x="75" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="基础应用体系/母批库&#xa;(固定涂料模板免重复录入)&#xa;测试方法库 (带日期版本)" vertex="1">
+          <mxGeometry height="115" width="205" x="359" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="方案与版本库 (Spec)&#xa;草稿 / 已确认锁定 / 已归档&#xa;保存AI快照与审核留痕" vertex="1">
+          <mxGeometry height="115" width="200" x="865" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="两级实验实测库 (Run)&#xa;助剂制备 → 应用制样 → 测试结果&#xa;(严格区分 0 值 / 未测 / 失败)" vertex="1">
+          <mxGeometry height="115" width="205" x="1115" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=2;" value="V3 远期护城河(预留接口)&#xa;小样本概率ML (Lolo/UQ)&#xa;积累50+同体系实测后接入&#xa;作为 Tool 供 M4 Agent 调用" vertex="1">
+          <mxGeometry height="100" width="190" x="1390" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1a" edge="1" parent="1" source="e1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.5;fontSize=10;" target="u1" value="复刻路径">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="351.7" y="113" />
+              <mxPoint x="351.7" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1b" edge="1" parent="1" source="e1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=10;" target="u1" value="优化路径">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="u1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="a1" value="含PDF/图片">
+          <mxGeometry relative="1" x="-0.3888" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u2" value="预填表单">
+          <mxGeometry relative="1" x="-0.1799" y="7" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="477.5" y="544.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="u2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="d1" value="确认入库">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="348" y="390" />
+              <mxPoint x="348" y="655" />
+              <mxPoint x="212" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="a2" value="检索资产与证据">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.5;fontSize=11;" target="a3" value="不通过(≤2次修订)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="638" />
+              <mxPoint x="737" y="638" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u3" value="通过/转人工">
+          <mxGeometry relative="1" x="0.3888" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.5;fontSize=11;" target="a3" value="退回修改">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="737" y="362" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge13" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=11;" target="d3" value="锁定Spec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130.8" y="362.5" />
+              <mxPoint x="1130.8" y="777" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge14" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u4" value="复制草稿">
+          <mxGeometry relative="1" x="-0.0556" y="14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" edge="1" parent="1" source="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" edge="1" parent="1" source="u4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="d4" value="提交实测">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" edge="1" parent="1" source="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="a5" value="读取可比实测">
+          <mxGeometry relative="1" x="0.3449" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge18" edge="1" parent="1" source="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="e5" value="输出复盘与下轮建议">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge19" edge="1" parent="1" source="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.5;dashed=1;fontSize=11;" target="a2" value="继续下轮迭代">
+          <mxGeometry relative="1" x="0.0264" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="75" />
+              <mxPoint x="620" y="75" />
+              <mxPoint x="620" y="490" />
+              <mxPoint x="516.9" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge20" edge="1" parent="1" source="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;" target="d5" value="50+数据接入">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

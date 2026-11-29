@@ -1,73 +1,14 @@
-# Default deny: add reviewed project files explicitly before tracking.
-/*
-!/.gitignore
-!/AGENTS.md
-!/COLLABORATION_SETUP.md
-!/TEAM_GUIDE.md
-!/README.md
-!/pyproject.toml
-!/run_all.py
-!/run_gate2.py
-!/.github/
-/.github/*
-!/.github/PULL_REQUEST_TEMPLATE.md
-!/scripts/
-/scripts/*
-!/scripts/project_summary.py
-!/src/
-/src/*
-!/src/chem_ai_poc/
-/src/chem_ai_poc/*
-!/src/chem_ai_poc/*.py
-!/src/chem_ai_poc/optimization_mvp/
-/src/chem_ai_poc/optimization_mvp/*
-!/src/chem_ai_poc/optimization_mvp/*.py
-!/src/chem_ai_poc/d1/
-/src/chem_ai_poc/d1/*
-!/src/chem_ai_poc/d1/*.py
-!/tests/
-/tests/*
-!/tests/*.py
-!/data/
-/data/*
-!/data/synthetic_example/
-!/data/templates/
-/data/synthetic_example/*
-!/data/synthetic_example/*.csv
-/data/templates/*
-!/data/templates/*.csv
-# Never add local dependencies, data, databases, archives, backups, outputs,
-# credentials or environment files without a separate security review.
-.venv/
-.runtime/
+# macOS
+.DS_Store
+
+# Microsoft Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Python / Node / Env
 __pycache__/
-.pytest_cache/
-*.py[cod]
-*.egg-info/
+*.pyc
 .env
-.env.*
-*.pem
-*.key
-*.p12
-*.sqlite*
-*.db
-*.zip
-*.tar
-*.tar.gz
-*.bak
-snapshots/
-outputs/
-# Reviewed documentation only; other docs stay ignored.
-!/docs/
-/docs/*
-!/docs/product/
-/docs/product/*
-!/docs/product/positioning.md
-!/docs/product/roadmap.md
-!/docs/product/synthetic_optimization_mvp.md
-!/docs/system/
-/docs/system/*
-!/docs/system/PROJECT_MAP.md
-!/docs/technical/
-/docs/technical/*
-!/docs/technical/POC_TECHNICAL.md
+.venv/
+node_modules/
