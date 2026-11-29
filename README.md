@@ -22,6 +22,7 @@ The platform supports **two distinct entry paths (choose one per project)**:
 
 | Category | Document (EN / 中文) | Description |
 | :--- | :--- | :--- |
+| **Interactive Demo** | [Live Web Prototype (GitHub Pages)](https://stone441.github.io/chemai-rd-platform/) · [Source HTML](docs/demo/index.html) | Bilingual (ZH/EN) interactive walkthrough of M1–M8 & 6 Private R&D Libraries |
 | **Visual Diagrams** | [Overview](docs/assets/01_system_overview_en.drawio.png) · [Swimlane](docs/assets/02_swimlane_workflow_en.drawio.png) · [Draw.io](docs/assets/architecture_en.drawio) | System overview & 4-swimlane workflow diagrams (previewable on GitHub) |
 | **Architecture & Modules** | [Modules Spec](docs/en/01_architecture_modules.md) · [中文](docs/zh/01_architecture_modules.md) | M1–M8 roles, UI workflows, AI lab-report cross-check, and safety guardrails |
 | **Database Schema** | [ER & 12 Tables](docs/en/02_database_schema.md) · [中文](docs/zh/02_database_schema.md) | ER diagram and field specs for 6 shared asset libraries + 6 workflow tables |
