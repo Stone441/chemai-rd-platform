@@ -1,0 +1,288 @@
+<mxfile host="app.diagrams.net" agent="Gemini Architect" pages="2">
+  <diagram id="overview-level1" name="01_System_Overview">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ov_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1a202c;" value="Coating Additive AI R&amp;D Platform: System Overview (Level 1)" vertex="1">
+          <mxGeometry height="40" width="760" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#4a5568;" value="Dual-Entry R&amp;D Workflow (Benchmark Replication vs. Optimization) + Shared Enterprise Asset Libraries" vertex="1">
+          <mxGeometry height="25" width="760" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f0f7ff;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;spacingTop=10;" value="R&amp;D Entry Path (Choose One)" vertex="1">
+          <mxGeometry height="470" width="310" x="40" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_ea" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;strokeWidth=1.5;" value="Entry A: Benchmark Replication&#xa;(No Existing Internal Formula)&#xa;&#xa;• Required: Targets, Lab Analysis Report/Spectra, Raw Material &amp; Equipment Limits&#xa;• Optional: Competitor TDS / MSDS, Physical Observations" vertex="1">
+          <mxGeometry height="175" width="260" x="65" y="189" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_eb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;strokeWidth=1.5;" value="Entry B: Formulation Optimization&#xa;(With Historical Baseline)&#xa;&#xa;• Required: Targets &amp; Bounds, Baseline Formula, Actual Process, Historical Results&#xa;• Optional: Raw Material Lot COA, Failure/Anomaly Logs" vertex="1">
+          <mxGeometry height="175" width="260" x="65" y="399" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#fffdf0;strokeColor=#d6b656;fontStyle=1;fontSize=14;spacingTop=10;" value="Core Closed-Loop R&amp;D Engine (M1 → M8)" vertex="1">
+          <mxGeometry height="470" width="484" x="412" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="1. Ingestion, AI Cross-Check &amp; Human Review (M1–M2)&#xa;Web Forms / VLM Lab Report Anomaly Check &amp; Side-by-Side Verification" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="2. Evidence Retrieval &amp; Plan Generation (M3–M4)&#xa;Query Internal Runs &amp; Docs → LLM Agent Outputs Structured Plan Cards" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;" value="3. Deterministic Validation + Engineer Lock (M5–M6)&#xa;Code Checks Units/Dosage/Citations → Engineer Approves &amp; Locks Spec" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=13;fontStyle=1;" value="4. Lab Execution &amp; Iteration Review (M7–M8)&#xa;Additive Prep → Coating Application → Testing → Diff &amp; Next-Round Advice" vertex="1">
+          <mxGeometry height="75" width="390" x="471" y="499" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_grp3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f9f5fc;strokeColor=#9673a6;fontStyle=1;fontSize=14;spacingTop=10;" value="Shared Enterprise Asset Libraries (Cross-Project / Tenant-Isolated)" vertex="1">
+          <mxGeometry height="470" width="360" x="1006" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Raw Materials &amp; Structured Spec Library (KV Specs + Lots)" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Benchmark Samples &amp; Document Evidence Library (Reports/TDS/RAG)" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="261" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Base Coating Masterbatch Library (1-Click Reuse)" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a4" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Formulation &amp; Process Library (Spec vs. Run Separated)" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_a5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#ffffff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" value="Test Methods &amp; Results Library (Versioned / Zero vs. Missing)" vertex="1">
+          <mxGeometry height="65" width="290" x="1041" y="507" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_v3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=2;" value="V3 Future Evolution Layer (Reserved Interface): Once 50+ comparable runs accumulate per system, plug in Small-Data Probabilistic ML (Lolo / UQ) &amp; Bayesian Multi-Objective Optimization as Agent Tools" vertex="1">
+          <mxGeometry height="60" width="1325" x="41" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="oe1" edge="1" parent="1" source="ov_ea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;strokeWidth=2;" target="ov_c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370.3" y="276.5" />
+              <mxPoint x="370.3" y="221.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe2" edge="1" parent="1" source="ov_eb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=2;" target="ov_c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390.3" y="486.5" />
+              <mxPoint x="390.3" y="221" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe3" edge="1" parent="1" source="ov_c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe4" edge="1" parent="1" source="ov_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe5" edge="1" parent="1" source="ov_c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.8;" target="ov_c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oe6" edge="1" parent="1" source="ov_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.8;dashed=1;fontSize=12;" target="ov_c2" value="Next Iteration">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="439.7" y="536.5" />
+              <mxPoint x="439.7" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oe7" edge="1" parent="1" source="ov_grp2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=2;startArrow=classic;endArrow=classic;fontSize=12;" target="ov_grp3" value="Read / Persist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="swimlane-level2" name="02_Swimlane_Workflow">
+    <mxGraphModel dx="1640" dy="1019" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1660" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a202c;" value="Coating Additive AI R&amp;D Platform: End-to-End 4-Swimlane Workflow (Level 2)" vertex="1">
+          <mxGeometry height="35" width="900" x="30" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="Lane 1&#xa;R&amp;D Chemist&#xa;(Decisions &amp; Lab)" vertex="1">
+          <mxGeometry height="215" width="1590" x="30" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e1a" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2b6cb0;strokeWidth=1.5;fontSize=11;fontStyle=1;" value="Entry A: Benchmark Replication&#xa;Req: Targets + Lab Report/Spectra + Limits&#xa;Opt: Competitor TDS / MSDS" vertex="1">
+          <mxGeometry height="80" width="215" x="75" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e1b" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=1.5;fontSize=11;fontStyle=1;" value="Entry B: Formulation Optimization&#xa;Req: Targets + Formula + Process + Results&#xa;Opt: Lot COA / Anomaly Logs" vertex="1">
+          <mxGeometry height="80" width="215" x="75" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" value="Verify AI Extractions&#xa;Left: Original PDF / Right: Form&#xa;Tag: Claim vs. Actual vs. Hypothesis" vertex="1">
+          <mxGeometry height="85" width="205" x="345" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="Review &amp; Lock Plan&#xa;Verify Chemistry &amp; Process Feasibility&#xa;Clear Blockers → Lock Spec" vertex="1">
+          <mxGeometry height="85" width="200" x="865" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" value="Wet-Lab Execution&#xa;Additive Prep → Base Coating App&#xa;→ Performance Testing" vertex="1">
+          <mxGeometry height="85" width="205" x="1115" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e6f0ff;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="Round Decision&#xa;Continue / Retest / Archive" vertex="1">
+          <mxGeometry height="100" width="180" x="1370" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" value="Lane 2&#xa;Web Workbench&#xa;(Frontend UI)" vertex="1">
+          <mxGeometry height="185" width="1590" x="30" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M1/M2 Project &amp; Data Entry&#xa;Repl: Upload Lab Report(Req) &amp; TDS(Opt)&#xa;Opt: Pick Baseline or Enter Formula&#xa;1-Click Base Coating Masterbatch" vertex="1">
+          <mxGeometry height="95" width="215" x="75" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M2 Side-by-Side Verification&#xa;Left: Original PDF Preview&#xa;Right: AI Pre-Filled Form&#xa;(Highlight Anomalies for Review)" vertex="1">
+          <mxGeometry height="95" width="205" x="345" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M6 Plan Card Review UI&#xa;Highlight Diffs vs. Baseline &amp; Citations&#xa;Edit, Reject, or Approve &amp; Lock" vertex="1">
+          <mxGeometry height="95" width="200" x="865" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="M7 Actual Lab Run Entry&#xa;1-Click Copy from Locked Spec&#xa;Log Actual Deviations &amp; Failures" vertex="1">
+          <mxGeometry height="95" width="205" x="1115" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="Lane 3&#xa;AI Agent &amp;&#xa;Rule Engine" vertex="1">
+          <mxGeometry height="220" width="1590" x="30" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M2-B VLM Parse &amp; Cross-Check&#xa;Extract Lab Report/Spectra &amp; TDS&#xa;AI Sanity-Check Report Anomalies&#xa;Pre-fill Form (No Fabricated Data)" vertex="1">
+          <mxGeometry height="100" width="215" x="75" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M3 Hybrid Evidence Retrieval&#xa;SQL: Internal Actual Runs +&#xa;RAG: Uploaded Reports/TDS&#xa;(Strict Tenant Isolation)" vertex="1">
+          <mxGeometry height="100" width="205" x="359" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="M4 LLM Agent 3-Step Pipeline&#xa;A. Understand Project &amp; Gaps&#xa;B. Analyze Evidence &amp; Hypotheses&#xa;C. Output 9-Field Plan Cards" vertex="1">
+          <mxGeometry height="100" width="205" x="605" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" value="M5 Deterministic Rule Engine&#xa;Check Units / Basis / Dosage / Process&#xa;Verify Source IDs Exist&#xa;(Max 2 Auto-Revisions)" vertex="1">
+          <mxGeometry height="100" width="200" x="865" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=12;" value="M8 Diff &amp; Iteration Review&#xa;Code Computes Comparable Diffs&#xa;AI Evaluates Hypotheses&#xa;Suggests Next-Round Plan" vertex="1">
+          <mxGeometry height="100" width="190" x="1365" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" value="Lane 4&#xa;Shared Libraries&#xa;&amp; Project DB" vertex="1">
+          <mxGeometry height="215" width="1590" x="30" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="Raw Materials + KV Specs + Lots&#xa;(As-Supplied vs. Active Basis)&#xa;Benchmarks &amp; Evidence Store" vertex="1">
+          <mxGeometry height="115" width="215" x="75" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="Base Coating Masterbatch DB&#xa;(Reusable Coating Templates)&#xa;Versioned Test Methods DB" vertex="1">
+          <mxGeometry height="115" width="205" x="359" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="Plan &amp; Version Store (Spec)&#xa;Draft / Locked / Archived&#xa;AI Snapshots &amp; Audit Trail" vertex="1">
+          <mxGeometry height="115" width="200" x="865" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="lane4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" value="Two-Tier Lab Run Store (Run)&#xa;Additive Prep → App → Results&#xa;(Zero vs. Missing vs. Failed)" vertex="1">
+          <mxGeometry height="115" width="205" x="1115" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=2;" value="V3 Future Layer (Reserved)&#xa;Small-Data ML (Lolo / UQ)&#xa;Plug in at 50+ Runs/System&#xa;Called as Tool by M4 Agent" vertex="1">
+          <mxGeometry height="100" width="190" x="1390" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1a" edge="1" parent="1" source="e1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.5;fontSize=10;" target="u1" value="Replication">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="351.7" y="113" />
+              <mxPoint x="351.7" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1b" edge="1" parent="1" source="e1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=10;" target="u1" value="Optimization">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="u1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="a1" value="PDF / Image">
+          <mxGeometry relative="1" x="-0.3888" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u2" value="Pre-fill">
+          <mxGeometry relative="1" x="-0.1799" y="7" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="477.5" y="544.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="u2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="d1" value="Confirm &amp; Save">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="348" y="390" />
+              <mxPoint x="348" y="655" />
+              <mxPoint x="212" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="a2" value="Query Evidence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.5;fontSize=11;" target="a3" value="Fail (≤2 Retries)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="638" />
+              <mxPoint x="737" y="638" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u3" value="Pass / Escalate">
+          <mxGeometry relative="1" x="0.3888" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.5;fontSize=11;" target="a3" value="Reject">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="737" y="362" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge13" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=11;" target="d3" value="Lock Spec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130.8" y="362.5" />
+              <mxPoint x="1130.8" y="777" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge14" edge="1" parent="1" source="u3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="u4" value="Copy Draft">
+          <mxGeometry relative="1" x="-0.0556" y="14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" edge="1" parent="1" source="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;" target="u4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" edge="1" parent="1" source="u4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=11;" target="d4" value="Submit Run">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" edge="1" parent="1" source="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="a5" value="Load Runs">
+          <mxGeometry relative="1" x="0.3449" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge18" edge="1" parent="1" source="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=11;" target="e5" value="Review &amp; Next Plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge19" edge="1" parent="1" source="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2b6cb0;strokeWidth=1.5;dashed=1;fontSize=11;" target="a2" value="继续Next Iteration">
+          <mxGeometry relative="1" x="0.0264" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="75" />
+              <mxPoint x="620" y="75" />
+              <mxPoint x="620" y="490" />
+              <mxPoint x="516.9" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge20" edge="1" parent="1" source="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;" target="d5" value="50+ Runs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

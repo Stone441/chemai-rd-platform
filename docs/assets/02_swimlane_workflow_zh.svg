@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 930" width="1660" height="930" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Roboto,sans-serif;">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b85450"/></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9673a6"/></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#82b366"/></marker>
+</defs>
+<rect x="30.0" y="55.0" width="1590.0" height="215.0" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<rect x="30.0" y="55.0" width="55.0" height="215.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="57.5" y="145.6" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">泳道 1</text>
+<text x="57.5" y="162.5" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">涂料研发工程师</text>
+<text x="57.5" y="179.4" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">(决策与实验)</text>
+<rect x="30.0" y="270.0" width="1590.0" height="185.0" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<rect x="30.0" y="270.0" width="55.0" height="185.0" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="57.5" y="345.6" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">泳道 2</text>
+<text x="57.5" y="362.5" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">Web 前端工作台</text>
+<text x="57.5" y="379.40000000000003" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">(交互界面)</text>
+<rect x="30.0" y="455.0" width="1590.0" height="220.0" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<rect x="30.0" y="455.0" width="55.0" height="220.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="57.5" y="548.1" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">泳道 3</text>
+<text x="57.5" y="565.0" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">AI Agent 与</text>
+<text x="57.5" y="581.9" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">确定性规则引擎</text>
+<rect x="30.0" y="675.0" width="1590.0" height="215.0" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<rect x="30.0" y="675.0" width="55.0" height="215.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="57.5" y="765.6" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">泳道 4</text>
+<text x="57.5" y="782.5" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">企业独立资产库</text>
+<text x="57.5" y="799.4" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">与项目数据库</text>
+<text x="30.0" y="34.5" font-size="20.0" font-weight="700" fill="#1a202c">涂料助剂 AI 研发系统：端到端 4 泳道业务流程图（Level 2）</text>
+<rect x="105.0" y="73.0" width="215.0" height="80.0" rx="10" ry="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="212.5" y="102.7" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1e293b">入口 A：对标产品复刻（二选一）</text>
+<text x="212.5" y="117.55000000000001" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">必选：目标 + 解析报告/图谱 + 限制</text>
+<text x="212.5" y="132.4" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">可选：竞品 TDS / MSDS</text>
+<rect x="105.0" y="170.0" width="215.0" height="80.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<text x="212.5" y="199.7" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1e293b">入口 B：已有配方优化（二选一）</text>
+<text x="212.5" y="214.54999999999998" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">必选：目标 + 基准配方 + 工艺 + 结果</text>
+<text x="212.5" y="229.39999999999998" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">可选：原料批次 COA / 异常记录</text>
+<rect x="375.0" y="120.0" width="205.0" height="85.0" rx="10" ry="10" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="477.5" y="150.9" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">核对 AI 提取结果</text>
+<text x="477.5" y="167.10000000000002" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">左看原件PDF / 右改提取字段</text>
+<text x="477.5" y="183.3" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">区分: 供应商声明 / 实测 / 假设</text>
+<rect x="895.0" y="120.0" width="200.0" height="85.0" rx="10" ry="10" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="995.0" y="150.9" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">审核方案并锁定</text>
+<text x="995.0" y="167.10000000000002" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">评估化学合理性与工艺可行性</text>
+<text x="995.0" y="183.3" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">清除阻断项 → 锁定 Spec</text>
+<rect x="1145.0" y="120.0" width="205.0" height="85.0" rx="10" ry="10" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1247.5" y="150.9" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">实验室真实执行</text>
+<text x="1247.5" y="167.10000000000002" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">助剂制备(表3) → 加入基础涂料</text>
+<text x="1247.5" y="183.3" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">制样(表4) → 性能测试(表6)</text>
+<polygon points="1490.0,112.0 1580.0,162.0 1490.0,212.0 1400.0,162.0" fill="#e6f0ff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1490.0" y="158.2" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">迭代决策</text>
+<text x="1490.0" y="173.79999999999998" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">继续下轮 / 补验 / 归档</text>
+<rect x="105.0" y="315.0" width="215.0" height="95.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="212.5" y="343.1" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M1/M2 项目与数据录入台</text>
+<text x="212.5" y="359.3" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">复刻: 上传解析报告/图谱(必)及TDS(选)</text>
+<text x="212.5" y="375.5" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">优化: 选基准实验或填配方表单</text>
+<text x="212.5" y="391.70000000000005" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">一键引用基础涂料母批</text>
+<rect x="375.0" y="315.0" width="205.0" height="95.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="477.5" y="343.1" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M2 左右对照核对页</text>
+<text x="477.5" y="359.3" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">左半屏: PDF 原件/页码高亮</text>
+<text x="477.5" y="375.5" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">右半屏: AI 预填的结构化表单</text>
+<text x="477.5" y="391.70000000000005" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">(标黄模糊项等待人工确认)</text>
+<rect x="895.0" y="315.0" width="200.0" height="95.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="995.0" y="350.9" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M6 候选方案卡评审页</text>
+<text x="995.0" y="367.09999999999997" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">高亮相对基准改动 / 溯源证据</text>
+<text x="995.0" y="383.29999999999995" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">编辑、退回修改或确认锁定</text>
+<rect x="1145.0" y="315.0" width="205.0" height="95.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="1247.5" y="350.9" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M7 实验实测录入页</text>
+<text x="1247.5" y="367.09999999999997" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">从确认 Spec 一键复制草稿</text>
+<text x="1247.5" y="383.29999999999995" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">仅改实际偏差 / 记录失败异常</text>
+<rect x="105.0" y="510.0" width="215.0" height="100.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="212.5" y="540.6" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M2-B 多模态解析与双重核验</text>
+<text x="212.5" y="556.8000000000001" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">提取检测报告/图谱及TDS/MSDS</text>
+<text x="212.5" y="573.0" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">AI交叉查错(标记报告明显异常)</text>
+<text x="212.5" y="589.2" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">自动预填表单，不脑补未知组成</text>
+<rect x="389.0" y="560.0" width="205.0" height="100.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="491.5" y="590.6" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M3 混合证据检索</text>
+<text x="491.5" y="606.8000000000001" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">SQL 查授权企业实测 +</text>
+<text x="491.5" y="623.0" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">RAG 查 TDS / 文献 / 专利</text>
+<text x="491.5" y="639.2" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">(强制按企业租户隔离)</text>
+<rect x="635.0" y="510.0" width="205.0" height="100.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="737.5" y="540.6" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">M4 大模型 Agent 三步生成</text>
+<text x="737.5" y="556.8000000000001" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">A. 理解项目与缺项</text>
+<text x="737.5" y="573.0" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">B. 证据分析与假设标注</text>
+<text x="737.5" y="589.2" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">C. 输出9字段结构化方案卡</text>
+<rect x="895.0" y="510.0" width="200.0" height="100.0" rx="10" ry="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="995.0" y="540.6" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1e293b">M5 确定性程序校验引擎</text>
+<text x="995.0" y="556.8000000000001" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">校验单位/计量基准/用量范围</text>
+<text x="995.0" y="573.0" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">工艺边界/来源ID真实性</text>
+<text x="995.0" y="589.2" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">(最多自动修订2次)</text>
+<rect x="1395.0" y="510.0" width="190.0" height="100.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1490.0" y="540.6" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">M8 差异对比与轮次复盘</text>
+<text x="1490.0" y="556.8000000000001" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">程序计算可比指标差值</text>
+<text x="1490.0" y="573.0" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">AI 评估假设成立与否</text>
+<text x="1490.0" y="589.2" text-anchor="middle" font-size="12.0" font-weight="400" fill="#1e293b">生成下一轮实验建议</text>
+<path d="M 105.0 730.0 A 107.5 10 0 0 1 320.0 730.0 L 320.0 825.0 A 107.5 10 0 0 1 105.0 825.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="212.5" cy="730.0" rx="107.5" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="212.5" y="772.2" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">原料主档 + KV规格表 + 批次库</text>
+<text x="212.5" y="786.5" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">(拆解规格文本/区分商品与有效量)</text>
+<text x="212.5" y="800.8000000000001" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">对标竞品与文档证据切片库</text>
+<path d="M 389.0 730.0 A 102.5 10 0 0 1 594.0 730.0 L 594.0 825.0 A 102.5 10 0 0 1 389.0 825.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="491.5" cy="730.0" rx="102.5" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="491.5" y="772.2" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">基础应用体系/母批库</text>
+<text x="491.5" y="786.5" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">(固定涂料模板免重复录入)</text>
+<text x="491.5" y="800.8000000000001" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">测试方法库 (带日期版本)</text>
+<path d="M 895.0 730.0 A 100.0 10 0 0 1 1095.0 730.0 L 1095.0 825.0 A 100.0 10 0 0 1 895.0 825.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="995.0" cy="730.0" rx="100.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="995.0" y="772.2" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">方案与版本库 (Spec)</text>
+<text x="995.0" y="786.5" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">草稿 / 已确认锁定 / 已归档</text>
+<text x="995.0" y="800.8000000000001" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">保存AI快照与审核留痕</text>
+<path d="M 1145.0 730.0 A 102.5 10 0 0 1 1350.0 730.0 L 1350.0 825.0 A 102.5 10 0 0 1 1145.0 825.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1247.5" cy="730.0" rx="102.5" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1247.5" y="772.2" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">两级实验实测库 (Run)</text>
+<text x="1247.5" y="786.5" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">助剂制备 → 应用制样 → 测试结果</text>
+<text x="1247.5" y="800.8000000000001" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">(严格区分 0 值 / 未测 / 失败)</text>
+<rect x="1420.0" y="785.0" width="190.0" height="100.0" rx="10" ry="10" fill="#f5f5f5" stroke="#666666" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="1515.0" y="817.55" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">V3 远期护城河(预留接口)</text>
+<text x="1515.0" y="832.4" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">小样本概率ML (Lolo/UQ)</text>
+<text x="1515.0" y="847.25" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">积累50+同体系实测后接入</text>
+<text x="1515.0" y="862.0999999999999" text-anchor="middle" font-size="11.0" font-weight="400" fill="#1e293b">作为 Tool 供 M4 Agent 调用</text>
+<polyline points="320.0,113.0 351.7,113.0 351.7,340.0 320.0,362.5" fill="none" stroke="#2b6cb0" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<rect x="305.7" y="210.5" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="351.7" y="221.5" text-anchor="middle" font-size="10.5" fill="#2b6cb0" font-weight="600">复刻路径</text>
+<polyline points="212.5,250.0 212.5,315.0" fill="none" stroke="#82b366" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<rect x="166.5" y="266.5" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="212.5" y="277.5" text-anchor="middle" font-size="10.5" fill="#82b366" font-weight="600">优化路径</text>
+<polyline points="212.5,410.0 212.5,510.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="166.5" y="444.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="212.5" y="455.0" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">含PDF/图片</text>
+<polyline points="320.0,560.0 477.5,544.2 477.5,410.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="352.75" y="536.1" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="398.75" y="547.1" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">预填表单</text>
+<polyline points="477.5,205.0 477.5,315.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="375.0,362.5 348.0,390.0 348.0,655.0 212.0,655.0 212.5,720.0" fill="none" stroke="#9673a6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+<rect x="302.0" y="506.5" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="348.0" y="517.5" text-anchor="middle" font-size="10.5" fill="#9673a6" font-weight="600">确认入库</text>
+<polyline points="491.5,720.0 491.5,660.0" fill="none" stroke="#9673a6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+<rect x="445.5" y="674.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="491.5" y="685.0" text-anchor="middle" font-size="10.5" fill="#9673a6" font-weight="600">检索资产与证据</text>
+<polyline points="594.0,610.0 635.0,560.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="840.0,560.0 895.0,560.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="995.0,610.0 995.0,638.0 737.0,638.0 737.5,610.0" fill="none" stroke="#b85450" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+<rect x="820.0" y="622.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="866.0" y="633.0" text-anchor="middle" font-size="10.5" fill="#b85450" font-weight="600">不通过(≤2次修订)</text>
+<polyline points="995.0,510.0 995.0,410.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="949.0" y="444.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="995.0" y="455.0" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">通过/转人工</text>
+<polyline points="995.0,205.0 995.0,315.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="895.0,362.5 737.0,362.0 737.5,510.0" fill="none" stroke="#b85450" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+<rect x="770.0" y="346.25" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="816.0" y="357.25" text-anchor="middle" font-size="10.5" fill="#b85450" font-weight="600">退回修改</text>
+<polyline points="1095.0,362.5 1130.8,362.5 1130.8,777.0 1095.0,777.5" fill="none" stroke="#82b366" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<rect x="1084.8" y="553.75" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1130.8" y="564.75" text-anchor="middle" font-size="10.5" fill="#82b366" font-weight="600">锁定Spec</text>
+<polyline points="1095.0,362.5 1145.0,362.5" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1074.0" y="346.5" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1120.0" y="357.5" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">复制草稿</text>
+<polyline points="1247.5,205.0 1247.5,315.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="1247.5,410.0 1247.5,720.0" fill="none" stroke="#9673a6" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+<rect x="1201.5" y="549.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1247.5" y="560.0" text-anchor="middle" font-size="10.5" fill="#9673a6" font-weight="600">提交实测</text>
+<polyline points="1247.5,720.0 1490.0,610.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1322.75" y="649.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1368.75" y="660.0" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">读取可比实测</text>
+<polyline points="1490.0,510.0 1490.0,212.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1444.0" y="345.0" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1490.0" y="356.0" text-anchor="middle" font-size="10.5" fill="#333333" font-weight="600">输出复盘与下轮建议</text>
+<polyline points="1490.0,112.0 1490.0,75.0 620.0,75.0 620.0,490.0 516.9,490.0 491.5,560.0" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+<rect x="574.0" y="266.5" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="620.0" y="277.5" text-anchor="middle" font-size="10.5" fill="#2b6cb0" font-weight="600">继续下轮迭代</text>
+<polyline points="1350.0,777.5 1420.0,835.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="1339.0" y="790.25" width="92" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1385.0" y="801.25" text-anchor="middle" font-size="10.5" fill="#666666" font-weight="600">50+数据接入</text>
+</svg>

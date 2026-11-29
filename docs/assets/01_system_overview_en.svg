@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1406 754" width="1406" height="754" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Roboto,sans-serif;">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b85450"/></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9673a6"/></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#82b366"/></marker>
+</defs>
+<rect x="40.0" y="134.0" width="310.0" height="470.0" rx="10" ry="10" fill="#f0f7ff" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="195.0" y="160.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1e293b">R&amp;D Entry Path (Choose One)</text>
+<rect x="412.0" y="134.0" width="484.0" height="470.0" rx="10" ry="10" fill="#fffdf0" stroke="#d6b656" stroke-width="1.2"/>
+<text x="654.0" y="160.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1e293b">Core Closed-Loop R&amp;D Engine (M1 → M8)</text>
+<rect x="1006.0" y="134.0" width="360.0" height="470.0" rx="10" ry="10" fill="#f9f5fc" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="160.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1e293b">Shared Enterprise Asset Libraries (Cross-Project / Tenant-Isolated)</text>
+<text x="40.0" y="48.0" font-size="22.0" font-weight="700" fill="#1a202c">Coating Additive AI R&amp;D Platform: System Overview (Level 1)</text>
+<text x="40.0" y="75.5" font-size="13.0" font-weight="400" fill="#4a5568">Dual-Entry R&amp;D Workflow (Benchmark Replication vs. Optimization) + Shared Enterprise Asset Libraries</text>
+<rect x="65.0" y="189.0" width="260.0" height="175.0" rx="10" ry="10" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="79.0" y="230.10000000000002" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Entry A: Benchmark Replication</text>
+<text x="79.0" y="245.10000000000002" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">(No Existing Internal Formula)</text>
+<text x="79.0" y="260.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b"></text>
+<text x="79.0" y="275.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">• Required: Targets, Lab Analysis</text>
+<text x="79.0" y="290.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Report/Spectra, Raw Material &amp;</text>
+<text x="79.0" y="305.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Equipment Limits</text>
+<text x="79.0" y="320.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">• Optional: Competitor TDS / MSDS,</text>
+<text x="79.0" y="335.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Physical Observations</text>
+<rect x="65.0" y="399.0" width="260.0" height="175.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<text x="79.0" y="440.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Entry B: Formulation Optimization</text>
+<text x="79.0" y="455.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">(With Historical Baseline)</text>
+<text x="79.0" y="470.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b"></text>
+<text x="79.0" y="485.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">• Required: Targets &amp; Bounds,</text>
+<text x="79.0" y="500.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Baseline Formula, Actual Process,</text>
+<text x="79.0" y="515.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Historical Results</text>
+<text x="79.0" y="530.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">• Optional: Raw Material Lot COA,</text>
+<text x="79.0" y="545.1" text-anchor="start" font-size="10.5" font-weight="400" fill="#1e293b">Failure/Anomaly Logs</text>
+<rect x="471.0" y="184.0" width="390.0" height="75.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="666.0" y="217.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">1. Ingestion, AI Cross-Check &amp; Human Review (M1–M2)</text>
+<text x="666.0" y="233.95" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1e293b">Web Forms / VLM Lab Report Anomaly Check &amp; Side-by-Side Verification</text>
+<rect x="471.0" y="289.0" width="390.0" height="75.0" rx="10" ry="10" fill="#ffffff" stroke="#d6b656" stroke-width="1.2"/>
+<text x="666.0" y="322.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">2. Evidence Retrieval &amp; Plan Generation (M3–M4)</text>
+<text x="666.0" y="338.95" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1e293b">Query Internal Runs &amp; Docs → LLM Agent Outputs Structured Plan Cards</text>
+<rect x="471.0" y="394.0" width="390.0" height="75.0" rx="10" ry="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="666.0" y="427.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">3. Deterministic Validation + Engineer Lock (M5–M6)</text>
+<text x="666.0" y="443.95" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1e293b">Code Checks Units/Dosage/Citations → Engineer Approves &amp; Locks Spec</text>
+<rect x="471.0" y="499.0" width="390.0" height="75.0" rx="10" ry="10" fill="#ffffff" stroke="#82b366" stroke-width="1.2"/>
+<text x="666.0" y="532.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">4. Lab Execution &amp; Iteration Review (M7–M8)</text>
+<text x="666.0" y="548.95" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1e293b">Additive Prep → Coating Application → Testing → Diff &amp; Next-Round Advice</text>
+<path d="M 1041.0 189.0 A 145.0 10 0 0 1 1331.0 189.0 L 1331.0 234.0 A 145.0 10 0 0 1 1041.0 234.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1186.0" cy="189.0" rx="145.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="220.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Raw Materials &amp; Structured Spec Library (KV Specs + Lots)</text>
+<path d="M 1041.0 271.0 A 145.0 10 0 0 1 1331.0 271.0 L 1331.0 316.0 A 145.0 10 0 0 1 1041.0 316.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1186.0" cy="271.0" rx="145.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="302.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Benchmark Samples &amp; Document Evidence Library (Reports/TDS/RAG)</text>
+<path d="M 1041.0 353.0 A 145.0 10 0 0 1 1331.0 353.0 L 1331.0 398.0 A 145.0 10 0 0 1 1041.0 398.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1186.0" cy="353.0" rx="145.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="384.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Base Coating Masterbatch Library (1-Click Reuse)</text>
+<path d="M 1041.0 435.0 A 145.0 10 0 0 1 1331.0 435.0 L 1331.0 480.0 A 145.0 10 0 0 1 1041.0 480.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1186.0" cy="435.0" rx="145.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="466.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Formulation &amp; Process Library (Spec vs. Run Separated)</text>
+<path d="M 1041.0 517.0 A 145.0 10 0 0 1 1331.0 517.0 L 1331.0 562.0 A 145.0 10 0 0 1 1041.0 562.0 Z" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<ellipse cx="1186.0" cy="517.0" rx="145.0" ry="10" fill="#ffffff" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1186.0" y="548.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Test Methods &amp; Results Library (Versioned / Zero vs. Missing)</text>
+<rect x="41.0" y="654.0" width="1325.0" height="60.0" rx="10" ry="10" fill="#f5f5f5" stroke="#666666" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="703.5" y="688.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#1e293b">V3 Future Evolution Layer (Reserved Interface): Once 50+ comparable runs accumulate per system, plug in Small-Data Probabilistic ML (Lolo / UQ) &amp; Bayesian Multi-Objective Optimization as Agent Tools</text>
+<polyline points="325.0,276.5 370.3,276.5 370.3,221.5 471.0,221.5" fill="none" stroke="#6c8ebf" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<polyline points="325.0,486.5 390.3,486.5 390.3,221.0 471.0,221.5" fill="none" stroke="#82b366" stroke-width="2" marker-end="url(#arrow-green)"/>
+<polyline points="666.0,259.0 666.0,289.0" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="666.0,364.0 666.0,394.0" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="666.0,469.0 666.0,499.0" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="471.0,536.5 439.7,536.5 439.7,326.0 471.0,326.5" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+<rect x="391.7" y="415.25" width="96" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="439.7" y="426.25" text-anchor="middle" font-size="10" fill="#2b6cb0" font-weight="600">Next Iteration</text>
+<polyline points="896.0,369.0 1006.0,369.0" fill="none" stroke="#9673a6" stroke-width="2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+<rect x="903.0" y="353.0" width="96" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="951.0" y="364.0" text-anchor="middle" font-size="10" fill="#9673a6" font-weight="600">Read / Persist</text>
+</svg>

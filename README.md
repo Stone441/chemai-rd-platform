@@ -1,31 +1,39 @@
-# ChemAI R&D Platform — 涂料助剂 AI 研发平台
+# ChemAI R&D Platform — Coating Additive AI R&D System
 
-> **聚焦涂料助剂（Coating Additives）细分赛道的材料研发 AI 系统**：融合大语言模型（LLM Agent）的化学推理与交叉核验能力、确定性工程规则校验及结构化材料数据底座，将“对标产品复刻”与“已有配方优化”沉淀为可追溯、可复用的企业研发闭环。
+**English** | **[简体中文](README.zh-CN.md)**
 
-## 一、 核心业务定位
+> An AI-assisted R&D platform purpose-built for **coating additives** (defoamers, dispersants, wetting & leveling agents). It combines LLM-based chemical reasoning and anomaly cross-checking, deterministic engineering rule validation, and a structured two-tier materials database to turn benchmark replication and formulation optimization into a traceable, reusable enterprise loop.
 
-涂料助剂（消泡剂、分散剂、润湿剂、流平剂等）研发高度依赖“**助剂本体制备 → 加入基础涂料应用制样 → 性能测试**”的两级混合流程。本平台采用**“双入口闭环研发工作流（M1→M8）+ 企业级共享资产库”**双轨架构：
+## 1. System Overview (Preview Directly on GitHub)
 
-* **入口 A（对标产品复刻）**：以**性能目标 + 第三方检测中心解析报告/图谱（必选）**为核心起点（竞品 TDS/MSDS 可选补充），由 AI 先对检测报告进行**双重交叉核验**排查明显异常，再生成带依据与假设的候选体系与制备路线。
-* **入口 B（已有配方优化）**：以**性能目标 + 基准配方 + 实际工艺 + 历史实验结果**为起点，在允许调整范围内生成定向优化方案并持续闭环迭代。
-* **零幻觉工程底线**：计划（`Spec`）与实测（`Run`）严格分表；所有单位、计量基准（商品量/有效成分/%/PHR）、工艺边界与来源引用均由确定性程序校验（M5），工程师锁定后方可执行。
+![Coating Additive AI System Overview](docs/assets/01_system_overview_en.svg)
 
-## 二、 仓库文档地图（单一真源，无冗余重复）
+*Need to edit the diagram? Download [`docs/assets/architecture_en.drawio`](docs/assets/architecture_en.drawio) (English) or [`docs/assets/architecture_zh.drawio`](docs/assets/architecture_zh.drawio) (Chinese) and open it in [Draw.io](https://app.diagrams.net/).*
 
-本仓库按职责拆分文档，每类信息仅保留唯一维护源：
+## 2. How the Platform Works
 
-| 分类 | 文件路径 | 职责与核心内容 |
-| :--- | :--- | :--- |
-| **系统架构图**（唯一图源） | [`docs/01_architecture/涂料助剂AI系统_泳道流程图与架构图.drawio`](docs/01_architecture/涂料助剂AI系统_泳道流程图与架构图.drawio) | 原生 Draw.io 双画布矢量源文件：含「01_系统全景总览图」与「02_端到端4泳道业务流程图」（拖入 [app.diagrams.net](https://app.diagrams.net/) 即可查看与编辑） |
-| **模块说明** | [`docs/01_architecture/01_系统架构与模块功能说明.md`](docs/01_architecture/01_系统架构与模块功能说明.md) | 对应架构图中 M1–M8 每个模块的业务定位、界面交互（含左右对照核对页与解析报告 AI 双重核验）、输入输出与防呆边界 |
-| **数据结构** | [`docs/02_data_model/02_核心数据库设计规范_ER与字段清单.md`](docs/02_data_model/02_核心数据库设计规范_ER与字段清单.md) | 数据库 ER 关系图与 **12 张核心表（6 张共享资产库 + 6 张工作流表）** 完整字段规范 |
-| **工厂采集表** | [`docs/02_data_model/助剂研发数据采集线（Sheet 1和7合并版）.xlsx`](docs/02_data_model/助剂研发数据采集线（Sheet%201和7合并版）.xlsx) | 工厂沟通确认中的 6 表数据采集模板（以水性消泡剂为例，待工厂确认后同步迭代 V2） |
-| **开发规划** | [`docs/03_roadmap/03_产品演进路线图与MVP开发规划_V1.0.md`](docs/03_roadmap/03_产品演进路线图与MVP开发规划_V1.0.md) | 三期演进路线图、Phase 1（MVP）必做/暂缓清单、6 周实施里程碑及待与开发/研究团队拍板的 5 项开放技术决策（ADR） |
-| **参考与调研** | [`docs/04_reference/助剂研发系统_MVP开发方案_V1.1.docx`](docs/04_reference/助剂研发系统_MVP开发方案_V1.1.docx) | 前期 MVP 细化交付参考方案（19 项验收场景与接口约定） |
-| **参考与调研** | [`docs/04_reference/Citrine_Informatics_全栈技术架构与复刻深度研究报告.md`](docs/04_reference/Citrine_Informatics_全栈技术架构与复刻深度研究报告.md) | 材料信息学行业标杆 Citrine Informatics 的全栈架构、GEMD 数据模型与小样本概率建模深度调研报告 |
+Coating additive development follows a **two-tier mixture hierarchy**: first synthesizing/blending the additive itself (`Additive Prep`), then dosing it into a base coating (`Application Testing`), and finally measuring neat and film performance (`Test Results`).
 
-## 三、 当前推进阶段
+The platform supports **two distinct entry paths (choose one per project)**:
+* **Entry A — Benchmark Replication (No Existing Formula):** Start with performance targets, a **third-party lab analysis report & spectra (required)**, and raw material/equipment limits (competitor TDS/MSDS optional). Our AI first performs a **cross-check** on the lab report to flag obvious chemical or ratio anomalies before generating candidate starting formulations.
+* **Entry B — Formulation Optimization (With Historical Baseline):** Start with performance targets, a baseline formula, actual process steps, historical test results, and allowed adjustment bounds to generate targeted next-round experiments.
 
-当前处于 **Phase 1（MVP）启动前对齐阶段**：
-1. 架构主线与 12 张核心表结构已形成 V1.0 基准；
-2. 下一步待完成工厂需求把关（锁定首期单品类助剂与真实脱敏资料）以及跨团队技术决策评审（详见 `docs/03_roadmap/03_产品演进路线图与MVP开发规划_V1.0.md` 第四节），确认后即可进入 6 周 MVP 开发闭环。
+## 3. Repository Map (Single Source of Truth)
+
+Every file has one clear purpose—no duplicate MVP plans or out-of-sync diagrams:
+
+| Category | English Version | 中文版 | What It Is For |
+| :--- | :--- | :--- | :--- |
+| **Visual Diagrams** | [Overview SVG](docs/assets/01_system_overview_en.svg) · [Swimlane SVG](docs/assets/02_swimlane_workflow_en.svg) · [Draw.io Source](docs/assets/architecture_en.drawio) | [全景图 SVG](docs/assets/01_system_overview_zh.svg) · [泳道图 SVG](docs/assets/02_swimlane_workflow_zh.svg) · [Draw.io 源文件](docs/assets/architecture_zh.drawio) | Visual architecture & 4-swimlane workflow (previewable directly on GitHub) |
+| **Architecture & Modules** | [`docs/en/01_architecture_modules.md`](docs/en/01_architecture_modules.md) | [`docs/zh/01_architecture_modules.md`](docs/zh/01_architecture_modules.md) | Detailed specs for M1–M8 modules, UI workflows, AI lab-report cross-check, and safety guardrails |
+| **Database Schema** | [`docs/en/02_database_schema.md`](docs/en/02_database_schema.md) | [`docs/zh/02_database_schema.md`](docs/zh/02_database_schema.md) | ER diagram and field definitions for all 12 core tables (6 shared libraries + 6 workflow tables) |
+| **MVP Plan & Roadmap** | [`docs/en/03_mvp_roadmap.md`](docs/en/03_mvp_roadmap.md) | [`docs/zh/03_mvp_roadmap.md`](docs/zh/03_mvp_roadmap.md) | **Single authoritative MVP scope**, acceptance criteria, 3-phase evolution roadmap, and 5 open tech decisions (ADRs) |
+| **Data Collection Template** | [`docs/templates/coating_additive_data_template_v2.xlsx`](docs/templates/coating_additive_data_template_v2.xlsx) | [`docs/templates/coating_additive_data_template_v2.xlsx`](docs/templates/coating_additive_data_template_v2.xlsx) | Upgraded V2 bilingual (EN/ZH) 6-sheet factory data template (structured raw material specs, quantity basis, reusable base coating masterbatch) |
+| **Industry Benchmark** | [`docs/en/04_citrine_benchmark.md`](docs/en/04_citrine_benchmark.md) | [`docs/zh/04_citrine_research_report.md`](docs/zh/04_citrine_research_report.md) | Technical teardown of Citrine Informatics (GEMD data model, Lolo uncertainty-quantified ML, and commercialization lessons) |
+
+## 4. Current Project Stage
+
+We are currently in **Phase 1 (MVP) Pre-Kickoff Alignment**:
+1. Finalize factory data conventions using `coating_additive_data_template_v2.xlsx` and collect 5–10 real anonymized lab reports / TDS files.
+2. Align engineering & research teams on the 5 open technical decisions (`ADR-01` to `ADR-05` in [`docs/en/03_mvp_roadmap.md`](docs/en/03_mvp_roadmap.md)).
+3. Execute the 6-week single-category MVP closed loop (e.g., waterborne silicone defoamers).
