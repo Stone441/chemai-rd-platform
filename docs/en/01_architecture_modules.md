@@ -6,7 +6,7 @@
 
 ## 1. End-to-End 4-Swimlane Workflow
 
-![End-to-End 4-Swimlane Workflow](../assets/02_swimlane_workflow_en.svg)
+![End-to-End 4-Swimlane Workflow](../assets/02_swimlane_workflow_en.drawio.png)
 
 ## 2. Two Distinct R&D Entry Paths
 

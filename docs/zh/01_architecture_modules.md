@@ -6,7 +6,7 @@
 
 ## 一、 端到端 4 泳道业务流程图（GitHub 内直接预览）
 
-![端到端 4 泳道业务流程图](../assets/02_swimlane_workflow_zh.svg)
+![端到端 4 泳道业务流程图](../assets/02_swimlane_workflow_zh.drawio.png)
 
 *可编辑源文件：[`../assets/architecture_zh.drawio`](../assets/architecture_zh.drawio)。*
 
