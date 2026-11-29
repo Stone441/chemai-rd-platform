@@ -1,3 +1,0 @@
-batch_id,recipe_family,replicate_group,status,source_id,failure_reason
-SYN-B01,SYN-F1,SYN-R1,success,SYN-SRC,
-SYN-B02,SYN-F2,SYN-R2,failed,SYN-SRC,synthetic process interruption

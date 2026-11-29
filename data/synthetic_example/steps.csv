@@ -1,3 +1,0 @@
-batch_id,step_order,step_name,planned_temperature,temperature_unit,planned_duration,duration_unit,actual_temperature,actual_temperature_unit,actual_duration,actual_duration_unit
-SYN-B01,1,synthetic_mix,298.15,K,0.5,h,26,C,31,min
-SYN-B02,1,synthetic_mix,25,C,30,min,,,,
