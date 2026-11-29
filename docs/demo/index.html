@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChemAI R&D Platform — 涂料助剂 AI 研发系统交互原型</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --subtle: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-2: #475569;
+    --muted: #94a3b8;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-md: 0 6px 20px -4px rgba(15,23,42,0.07), 0 2px 4px rgba(15,23,42,0.03);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+    display: flex; min-height: 100vh; font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 262px; background: #fff; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0; padding: 20px 14px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px; padding: 2px 10px 16px;
+    margin-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    color: #fff; font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .nav-group {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted); padding: 14px 10px 6px;
+  }
+  .nav-btn {
+    width: 100%; display: flex; align-items: center; gap: 9px;
+    padding: 8.5px 10px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text-2); font-size: 13px; font-weight: 500;
+    cursor: pointer; text-align: left; transition: all 0.14s; margin-bottom: 2px;
+  }
+  .nav-btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.7; }
+  .nav-btn:hover { background: var(--subtle); color: var(--text); }
+  .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav-btn.active svg { opacity: 1; stroke: var(--accent); }
+  .nav-count {
+    margin-left: auto; font-size: 11px; font-weight: 600; padding: 1px 7px;
+    border-radius: 99px; background: var(--subtle); color: var(--muted);
+  }
+  .nav-btn.active .nav-count { background: #dbeafe; color: var(--accent); }
+
+  .sidebar-case {
+    margin-top: auto; padding: 12px; border-radius: 10px;
+    background: var(--subtle); border: 1px solid var(--border); font-size: 12px;
+  }
+
+  /* Main */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 58px; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 20; gap: 12px;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .proto-badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 99px; background: var(--amber-soft);
+    color: var(--amber); border: 1px solid var(--amber-border);
+  }
+  .privacy-pill {
+    font-size: 12px; color: var(--emerald); padding: 4px 10px; border-radius: 8px;
+    background: var(--emerald-soft); border: 1px solid var(--emerald-border); font-weight: 500;
+  }
+  .lang-switch {
+    display: inline-flex; background: var(--subtle); padding: 3px;
+    border-radius: 8px; border: 1px solid var(--border);
+  }
+  .lang-opt {
+    border: none; background: transparent; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer;
+  }
+  .lang-opt.active { background: #fff; color: var(--text); box-shadow: var(--shadow-sm); }
+
+  /* Linear 5-Step Progress Bar */
+  .stepper-wrap { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 32px; }
+  .stepper { max-width: 1240px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .step-chip {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+    border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-2);
+    cursor: pointer; transition: all 0.14s;
+  }
+  .step-chip:hover { background: var(--subtle); color: var(--text); }
+  .step-chip.active { background: var(--text); color: #fff; font-weight: 600; }
+  .step-chip.completed { color: var(--emerald); font-weight: 600; }
+  .step-num {
+    width: 19px; height: 19px; border-radius: 50%; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--subtle); color: var(--text-2);
+  }
+  .step-chip.active .step-num { background: rgba(255,255,255,0.22); color: #fff; }
+  .step-chip.completed .step-num { background: var(--emerald-soft); color: var(--emerald); }
+  .step-sep { color: var(--border-strong); font-size: 13px; }
+
+  /* Content */
+  .content { padding: 26px 32px 72px; max-width: 1260px; width: 100%; }
+  .view { display: none; }
+  .view.active { display: block; animation: rise 0.18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 22px; gap: 16px; flex-wrap: wrap;
+  }
+  .page-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .page-sub { font-size: 13.5px; color: var(--text-2); margin-top: 4px; max-width: 760px; }
+
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; gap: 12px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1020px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  /* Dropzone */
+  .dropzone {
+    border: 1.5px dashed #93c5fd; background: var(--accent-soft); border-radius: 12px;
+    padding: 22px; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .dropzone:hover { background: #dbeafe; border-color: var(--accent); }
+
+  /* AI Live Console */
+  .ai-console {
+    background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+    color: #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
+    box-shadow: 0 10px 28px -8px rgba(15,23,42,0.3);
+  }
+  .ai-console-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }
+  .ai-pulse { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: #fff; }
+  .ai-dot { width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; animation: pulse 1.3s infinite; }
+  .ai-dot.done { background: #34d399; animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.7); } 70% { box-shadow: 0 0 0 8px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
+  .ai-steps { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .ai-step { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: #94a3b8; }
+  .ai-step.running { background: rgba(56,189,248,0.14); color: #f8fafc; border: 1px solid rgba(56,189,248,0.3); }
+  .ai-step.done { background: rgba(52,211,153,0.1); color: #d1fae5; }
+  .ai-step.warn { background: rgba(251,191,36,0.14); color: #fef3c7; border: 1px solid rgba(251,191,36,0.35); }
+  .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.25); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Entry cards */
+  .entry-option {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .entry-option:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .entry-option.sel-a { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+  .entry-option.sel-b { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+
+  /* Badges & Buttons */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .b-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
+  .b-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .b-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid #ddd6fe; }
+  .b-slate { background: var(--subtle); color: var(--text-2); border: 1px solid var(--border); }
+  .cite-btn { cursor: pointer; }
+  .cite-btn:hover { filter: brightness(0.94); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s; white-space: nowrap;
+  }
+  .btn-primary { background: var(--text); color: #fff; }
+  .btn-primary:hover { background: #1e293b; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { background: #047857; }
+  .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--subtle); }
+  .btn-rose-ghost { background: #fff; color: var(--rose); border-color: var(--rose-border); }
+  .btn-rose-ghost:hover { background: var(--rose-soft); }
+  .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Tables & Inputs */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; padding: 10px 12px; font-size: 11.5px; font-weight: 600;
+    color: var(--muted); border-bottom: 1px solid var(--border); background: #fafbfd;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-error td { background: var(--rose-soft); }
+  tr.row-warn td { background: var(--amber-soft); }
+  tr.row-pass td { background: var(--emerald-soft); }
+
+  .input, .select {
+    width: 100%; padding: 7px 10px; border: 1px solid var(--border);
+    border-radius: 7px; font-size: 13px; color: var(--text); background: #fff; font-family: inherit;
+  }
+  .input:focus, .select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+  .field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
+
+  .callout { border-radius: 12px; padding: 15px 18px; margin-bottom: 18px; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; }
+  .callout-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; }
+  .callout-emerald { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: #065f46; }
+  .callout-rose { background: var(--rose-soft); border: 1px solid var(--rose-border); color: #881337; }
+  .callout-blue { background: var(--accent-soft); border: 1px solid #bfdbfe; color: #1e3a8a; }
+
+  .tile { background: var(--subtle); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi-num { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+  .doc-frame { background: #0f172a; border-radius: 12px; padding: 16px; color: #e2e8f0; }
+  .doc-sheet { background: #fff; color: #1e293b; border-radius: 8px; padding: 18px; font-size: 12.5px; line-height: 1.65; }
+  .hl { background: #fef08a; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .diff-pos { background: #dcfce7; color: #15803d; padding: 1px 6px; border-radius: 4px; font-size: 11.5px; font-weight: 600; }
+  .diff-neg { background: #ffe4e6; color: #be123c; padding: 1px 6px; border-radius: 4px; font-size: 11.5px; font-weight: 600; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.48); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 580px; width: 100%; padding: 24px; box-shadow: 0 24px 48px rgba(15,23,42,0.22); max-height: 90vh; overflow-y: auto; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.22); display: none; z-index: 250;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--subtle); padding: 2px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div>
+      <div class="brand-name">ChemAI R&amp;D</div>
+      <div class="brand-sub" id="t_brandSub"></div>
+    </div>
+  </div>
+
+  <div class="nav-group" id="t_gWf"></div>
+  <button class="nav-btn active" id="nav_m1" onclick="goView('m1')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+    <span id="t_nm1"></span><span class="nav-count">M1</span>
+  </button>
+  <button class="nav-btn" id="nav_m2" onclick="goView('m2')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+    <span id="t_nm2"></span><span class="nav-count">M2</span>
+  </button>
+  <button class="nav-btn" id="nav_m4" onclick="goView('m4')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span id="t_nm4"></span><span class="nav-count">M4–6</span>
+  </button>
+  <button class="nav-btn" id="nav_m7" onclick="goView('m7')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 7h-8l1-7z"/><path d="M6 21h12l-2-11H8L6 21z"/></svg>
+    <span id="t_nm7"></span><span class="nav-count">M7</span>
+  </button>
+  <button class="nav-btn" id="nav_m8" onclick="goView('m8')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span id="t_nm8"></span><span class="nav-count">M8</span>
+  </button>
+
+  <div class="nav-group" id="t_gLib"></div>
+  <button class="nav-btn" id="nav_lib_mat" onclick="goView('lib_mat')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+    <span id="t_lMat"></span><span class="nav-count" id="cnt_mat">4</span>
+  </button>
+  <button class="nav-btn" id="nav_lib_base" onclick="goView('lib_base')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    <span id="t_lBase"></span><span class="nav-count" id="cnt_base">2</span>
+  </button>
+  <button class="nav-btn" id="nav_lib_meth" onclick="goView('lib_meth')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span id="t_lMeth"></span><span class="nav-count" id="cnt_meth">3</span>
+  </button>
+  <button class="nav-btn" id="nav_lib_bench" onclick="goView('lib_bench')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    <span id="t_lBench"></span><span class="nav-count" id="cnt_bench">1</span>
+  </button>
+  <button class="nav-btn" id="nav_lib_runs" onclick="goView('lib_runs')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+    <span id="t_lRuns"></span><span class="nav-count" id="cnt_runs">1</span>
+  </button>
+  <button class="nav-btn" id="nav_lib_docs" onclick="goView('lib_docs')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span id="t_lDocs"></span><span class="nav-count" id="cnt_docs">4</span>
+  </button>
+
+  <div class="sidebar-case">
+    <div style="font-size:11px;color:var(--muted);" id="t_caseLbl"></div>
+    <div style="font-weight:700;margin-top:2px;" id="t_caseName"></div>
+    <div style="font-size:11.5px;color:var(--text-2);margin-top:3px;" id="t_caseRound"></div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="proto-badge">● <span id="t_proto"></span></span>
+      <span class="badge b-blue" id="t_pathPill"></span>
+    </div>
+    <div class="topbar-right">
+      <span class="privacy-pill" id="t_priv"></span>
+      <div class="lang-switch">
+        <button class="lang-opt active" id="btnZh" onclick="setLang('zh')">中文</button>
+        <button class="lang-opt" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stepper-wrap" id="stepperWrap">
+    <div class="stepper" id="stepperBar"></div>
+  </div>
+
+  <div class="content">
+    <section id="v_m1" class="view active"></section>
+    <section id="v_m2" class="view"></section>
+    <section id="v_m4" class="view"></section>
+    <section id="v_m7" class="view"></section>
+    <section id="v_m8" class="view"></section>
+    <section id="v_lib_mat" class="view"></section>
+    <section id="v_lib_base" class="view"></section>
+    <section id="v_lib_meth" class="view"></section>
+    <section id="v_lib_bench" class="view"></section>
+    <section id="v_lib_runs" class="view"></section>
+    <section id="v_lib_docs" class="view"></section>
+  </div>
+</div>
+
+<!-- Universal Modal (Add/Edit Material, Citations, Add Base Coating, Add Method) -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong style="font-size:16px;" id="modalTitle"></strong>
+      <button class="btn btn-sm btn-ghost" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== LIVE INTERACTIVE STATE ====================
+const state = {
+  lang: 'zh',
+  view: 'm1',
+  entry: 'A',           // 'A' Replication | 'B' Optimization
+  round: 1,             // Starts at Round 1, can advance to Round 2 / Round 3!
+  filesUploaded: false, // Entry A upload/import state
+  aSourceMode: 'none',  // 'none' | 'uploaded' | 'library'
+  filesUploadedB: false,// Entry B upload/import state
+  bSourceMode: 'none',  // 'none' | 'uploaded' | 'library'
+  // AI Trace states
+  m2Step: -1, m2Done: false,
+  m4Step: -1, m4Done: false,
+  m8Step: -1, m8Done: false,
+  // Workflow states
+  anomalyState: 'pending',
+  verifiedRows: [true, true, true, false],
+  m5Mode: 'pass',      // 'pass' | 'fail' | 'revised'
+  specLocked: false,
+  rejectOpen: false,
+  customNote: '',
+  // M7 Lab Execution Form
+  labRunStatus: 'completed', // 'completed' | 'failed'
+  labOutput: 985,
+  labFailNote: '',
+  selectedBaseId: 'BASE-ACRYLIC-WHITE-V1',
+  showMbRows: false,
+  labFoam: 19,
+  labCrater: 0,
+  labCraterStatus: 'measured',
+  m7Submitted: false,
+  archived: false,
+  // Complete 6 Enterprise Private Libraries (1-to-1 with 02_database_schema.md)
+  matSearch: '',
+  docSearch: '',
+  materials: [
+    { id: 'MAT-001', name: '聚二甲基硅氧烷 (PDMS)', grade: '型号A', supplier: '供应商甲', role: '消泡活性物', active: 100, solid: '', density: 0.97, price: 28, specName: '运动黏度', specVal: '1000', specUnit: 'mm²/s', specCond: '25°C', source: '供应商TDS', lots: [{ lotNo: 'A-01', received: '2026-10-18', coaNote: 'COA 实测运动黏度 1005 mm²/s @25°C，与主档一致' }] },
+    { id: 'MAT-002', name: '疏水气相二氧化硅', grade: '型号B', supplier: '供应商乙', role: '疏水粒子', active: 100, solid: 100, density: '', price: 65, specName: 'BET比表面积', specVal: '200', specUnit: 'm²/g', specCond: '—', source: '供应商TDS', lots: [{ lotNo: 'B-2609', received: '2026-09-25', coaNote: 'BET 198 m²/g，水分 <0.8%' }] },
+    { id: 'MAT-003', name: '非离子聚醚乳化剂', grade: '型号C', supplier: '供应商丙', role: '乳化剂', active: 70, solid: '', density: '', price: 22, specName: 'HLB值', specVal: '12.5', specUnit: '—', specCond: '—', source: '供应商TDS', lots: [{ lotNo: 'C-112', received: '2026-10-02', coaNote: '有效成分 70.4%，外观淡黄透明' }] },
+    { id: 'MAT-004', name: '丙烯酸乳液', grade: '乳液D', supplier: '供应商丁', role: '成膜树脂', active: '', solid: 50, density: 1.05, price: 12, specName: '玻璃化温度Tg', specVal: '18', specUnit: '°C', specCond: 'DSC', source: '供应商TDS', lots: [{ lotNo: 'D-880', received: '2026-10-11', coaNote: '固含 50.2%，pH 8.1' }] }
+  ],
+  baseCoatings: [
+    { id: 'BASE-ACRYLIC-WHITE-V1', name: '自配水性丙烯酸白色涂料', totalG: 998, summary: '去离子水 298g · 分散剂G 6g · 润湿剂H 4g · 钛白粉E 200g · 重钙F 80g · 丙烯酸乳液D 400g · 增稠剂I 10g' },
+    { id: 'BASE-PU-CLEAR-V1', name: '水性聚氨酯透明清漆母批', totalG: 998, summary: '水性PU分散体 720g · 去离子水 240g · 成膜助剂 28g · 流平剂 10g' }
+  ],
+  methods: [
+    { id: '黏度法-2026-11-10', metric: '消泡剂自身黏度', target: '助剂本体', cond: '旋转黏度计V，3号转子，30 rpm，25°C 恒温 30 min', unit: 'mPa·s' },
+    { id: '泡沫法-2026-11-10', metric: '残余泡沫体积', target: '应用液体', cond: '制样24h，100mL，2000 rpm搅拌2min，静置5min读总体积', unit: 'mL' },
+    { id: '缩孔法-2026-11-10', metric: '涂膜缩孔数量', target: '应用干膜', cond: '100μm湿膜干燥24h，1000lx查10×10cm，直径≥0.5mm露底', unit: '个/100cm²' }
+  ],
+  benchmarks: [
+    { code: 'DF-X-B01', brand: '进口竞品 DF-X', observed: '乳白液体，自身黏度 1010 mPa·s (黏度法-2026-11-10)', labSummary: 'PDMS 8–12% · 疏水二氧化硅 1–2% · 非离子乳化剂 2–3%', appPerf: '泡沫 19 mL / 缩孔 0 (0.2% 添加)', flagNote: '未报增稠剂但原样黏度达 1010 mPa·s' }
+  ],
+  experimentRuns: [
+    { runCode: 'DF008', appCode: 'APP008', specRef: 'Spec-R0', runStatus: '正常完成', pdms: '8% (80g · 批号A-01)', baseId: 'BASE-ACRYLIC-WHITE-V1', foamVal: '34 mL', foamMethod: '泡沫法-2026-11-10', craterVal: '1', craterStatus: '正常实测', verdict: '未达标', date: '2026-11-12' }
+  ],
+  documents: [
+    { id: 'DOC-001', name: 'PDMS_型号A_TDS_2026.pdf', docType: '供应商 TDS', linked: 'MAT-001 (PDMS 型号A)', tier: '供应商声明', status: '已核对', summary: '运动黏度 1000 mm²/s @25°C，密度 0.97 g/cm³，有效成分 100%。' },
+    { id: 'DOC-002', name: 'PDMS_LotA01_COA.pdf', docType: '原料批次 COA', linked: '批号 A-01', tier: '供应商声明', status: '已核对', summary: '来料批号 A-01 实测运动黏度 1005 mm²/s，合格放行。' },
+    { id: 'DOC-003', name: 'DF008_配方工艺记录表.xlsx', docType: '历史配方表', linked: 'DF008', tier: '本厂实测', status: '已核对', summary: '初始水 820g + PDMS 80g + 二氧化硅 10g + 乳化剂 20g + 末段水 70g，主分散 1500 rpm 15 min。' },
+    { id: 'DOC-004', name: 'APP008_消泡缩孔实测.pdf', docType: '历史测试报告', linked: 'APP008', tier: '本厂实测', status: '已核对', summary: '母批 BASE-ACRYLIC-WHITE-V1，添加 0.2%，残余泡沫 34 mL，涂膜缩孔 1 个。' }
+  ]
+};
+
+let timers = [];
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+// ==================== STEP TRANSITIONS WITH LIVE AI ====================
+function goView(v, skipAnim) {
+  state.view = v;
+  if (!skipAnim) {
+    if (v === 'm2' && !state.m2Done) { runM2Ai(); return; }
+    if (v === 'm4' && !state.m4Done) { runM4Ai(false); return; }
+    if (v === 'm8' && state.m7Submitted && !state.m8Done) { runM8Ai(); return; }
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function runM2Ai() {
+  state.view = 'm2';
+  clearTimers();
+  state.m2Done = false; state.m2Step = 0;
+  renderAll();
+  timers.push(setTimeout(() => { state.m2Step = 1; renderM2(); }, 650));
+  timers.push(setTimeout(() => { state.m2Step = 2; renderM2(); }, 1350));
+  timers.push(setTimeout(() => { state.m2Step = 3; state.m2Done = true; renderM2(); }, 2050));
+}
+
+function runM4Ai(isRev) {
+  state.view = 'm4';
+  state.documents.forEach(d => { if (d.status === '待核对') d.status = '已核对'; });
+  clearTimers();
+  state.m4Done = false; state.m4Step = 0;
+  state.specLocked = false; state.rejectOpen = false;
+  if (!isRev) state.m5Mode = 'pass';
+  renderAll();
+  timers.push(setTimeout(() => { state.m4Step = 1; renderM4(); }, 550));
+  timers.push(setTimeout(() => { state.m4Step = 2; renderM4(); }, 1150));
+  timers.push(setTimeout(() => { state.m4Step = 3; renderM4(); }, 1750));
+  timers.push(setTimeout(() => { state.m4Step = 4; state.m4Done = true; renderM4(); }, 2350));
+}
+
+function runM8Ai() {
+  state.view = 'm8';
+  clearTimers();
+  state.m8Done = false; state.m8Step = 0;
+  renderAll();
+  timers.push(setTimeout(() => { state.m8Step = 1; renderM8(); }, 550));
+  timers.push(setTimeout(() => { state.m8Step = 2; renderM8(); }, 1150));
+  timers.push(setTimeout(() => { state.m8Step = 3; state.m8Done = true; renderM8(); }, 1750));
+}
+
+// ==================== RENDER CHROME ====================
+function renderChrome() {
+  const zh = state.lang === 'zh';
+  document.getElementById('t_brandSub').textContent = zh ? '涂料助剂 AI 研发平台' : 'Coating Additive AI';
+  document.getElementById('t_gWf').textContent = zh ? '项目研发流程（按步推进）' : 'Guided Project Workflow';
+  document.getElementById('t_nm1').textContent = zh ? '1. 立项与上传资料' : '1. Setup & Upload';
+  document.getElementById('t_nm2').textContent = zh ? '2. 数据提取与核对' : '2. Extract & Verify';
+  document.getElementById('t_nm4').textContent = zh ? '3. AI 方案与锁定' : '3. AI Plans & Lock';
+  document.getElementById('t_nm7').textContent = zh ? '4. 实验室实测录入' : '4. Lab Run Entry';
+  document.getElementById('t_nm8').textContent = zh ? '5. 结果对比与复盘' : '5. Diff & AI Review';
+
+  document.getElementById('t_gLib').textContent = zh ? '企业私有研发库' : 'Private R&D Libraries';
+  document.getElementById('t_lMat').textContent = zh ? '原料、规格与批次库' : 'Materials & Lots';
+  document.getElementById('t_lBase').textContent = zh ? '基础涂料母批库' : 'Base Coatings';
+  document.getElementById('t_lMeth').textContent = zh ? '测试方法版本库' : 'Test Methods';
+  document.getElementById('t_lBench').textContent = zh ? '对标竞品库' : 'Benchmarks';
+  document.getElementById('t_lRuns').textContent = zh ? '历史实验与测试结果库' : 'Runs & Test Results';
+  document.getElementById('t_lDocs').textContent = zh ? '文档与证据资料库' : 'Docs & Evidence';
+
+  document.getElementById('cnt_mat').textContent = state.materials.length;
+  document.getElementById('cnt_base').textContent = state.baseCoatings.length;
+  document.getElementById('cnt_meth').textContent = state.methods.length;
+  document.getElementById('cnt_bench').textContent = state.benchmarks.length;
+  document.getElementById('cnt_runs').textContent = state.experimentRuns.length;
+  document.getElementById('cnt_docs').textContent = state.documents.length;
+
+  document.getElementById('t_caseLbl').textContent = zh ? '当前演示项目' : 'Active Demo Project';
+  document.getElementById('t_caseName').textContent = zh ? '水性有机硅消泡剂研发' : 'Waterborne Defoamer R&D';
+  document.getElementById('t_caseRound').textContent = (zh ? `第 ${state.round} 轮迭代 · ` : `Round ${state.round} · `) + (state.entry === 'A' ? (zh ? '对标复刻' : 'Replication') : (zh ? '配方优化' : 'Optimization'));
+
+  document.getElementById('t_proto').textContent = zh ? '交互原型 · 演示数据' : 'Interactive Prototype · Demo';
+  const pp = document.getElementById('t_pathPill');
+  pp.textContent = state.entry === 'A' ? (zh ? '入口 A：对标产品复刻' : 'Entry A: Benchmark Replication') : (zh ? '入口 B：已有配方优化' : 'Entry B: Formulation Optimization');
+  pp.className = 'badge ' + (state.entry === 'A' ? 'b-blue' : 'b-green');
+  document.getElementById('t_priv').textContent = zh ? '数据私有空间 · 仅本企业可见' : 'Private Company Workspace';
+
+  document.getElementById('btnZh').className = 'lang-opt' + (zh ? ' active' : '');
+  document.getElementById('btnEn').className = 'lang-opt' + (!zh ? ' active' : '');
+
+  const allViews = ['m1','m2','m4','m7','m8','lib_mat','lib_base','lib_meth','lib_bench','lib_runs','lib_docs'];
+  allViews.forEach(v => {
+    document.getElementById('nav_' + v).classList.toggle('active', state.view === v);
+    document.getElementById('v_' + v).classList.toggle('active', state.view === v);
+  });
+
+  const isWf = ['m1','m2','m4','m7','m8'].includes(state.view);
+  document.getElementById('stepperWrap').style.display = isWf ? 'block' : 'none';
+  const steps = [
+    { id: 'm1', n: 1, done: state.entry === 'A' ? state.filesUploaded : state.filesUploadedB, lbl: zh ? 'M1 立项与资料' : 'M1 Setup' },
+    { id: 'm2', n: 2, done: state.m2Done, lbl: zh ? 'M2 数据提取与核对' : 'M2 Extract & Verify' },
+    { id: 'm4', n: 3, done: state.specLocked, lbl: zh ? 'M4–M6 AI 生成与锁定' : 'M4–M6 Plan & Lock' },
+    { id: 'm7', n: 4, done: state.m7Submitted, lbl: zh ? 'M7 实验室实测' : 'M7 Lab Entry' },
+    { id: 'm8', n: 5, done: state.archived, lbl: zh ? 'M8 对比与 AI 复盘' : 'M8 Diff & Review' }
+  ];
+  document.getElementById('stepperBar').innerHTML = steps.map((s, i) => `
+    <div class="step-chip ${state.view === s.id ? 'active' : (s.done ? 'completed' : '')}" onclick="goView('${s.id}')">
+      <span class="step-num">${s.done && state.view !== s.id ? '✓' : s.n}</span><span>${s.lbl}</span>
+    </div>
+    ${i < steps.length - 1 ? '<span class="step-sep">›</span>' : ''}
+  `).join('');
+}
+
+// ==================== STEP 1: M1 SETUP & SIMULATED UPLOAD ====================
+function renderM1() {
+  const zh = state.lang === 'zh';
+  const isA = state.entry === 'A';
+  const canProceed = isA ? state.filesUploaded : state.filesUploadedB;
+
+  document.getElementById('v_m1').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '第 1 步（M1）：项目立项与资料上传' : 'Step 1 (M1): Project Setup & File Upload'}</h1>
+        <p class="page-sub">${zh ? '请先选择研发入口（二选一），并在下方上传项目原始资料（或从本厂历史库调取），随后启动 AI 自动结构化提取与核对。' : 'Select an entry path, upload source files (or import from your private library), then launch AI structuring & verification.'}</p>
+      </div>
+      <button class="btn btn-accent" ${!canProceed ? 'disabled' : ''} onclick="runM2Ai()">
+        ${isA ? (zh ? '启动 AI 解析报告并双重查错 →' : 'Launch AI Parse & Cross-Check →') : (zh ? '启动 AI 提取并核对基准配方 →' : 'Launch AI Extract & Verify Baseline →')}
+      </button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="entry-option ${isA ? 'sel-a' : ''}" onclick="setEntry('A')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:15px;color:var(--accent);">${zh ? '入口 A：对标产品复刻（无自有配方）' : 'Entry A: Benchmark Replication'}</strong>
+          <span class="badge ${isA ? 'b-blue' : 'b-slate'}">${isA ? (zh ? '当前选中' : 'Selected') : (zh ? '切换' : 'Select')}</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">${zh ? '上传第三方检测中心解析报告与图谱，由 AI 提取非结构化数据并交叉排查报告异常。' : 'Upload third-party lab report & spectra; AI extracts specs and cross-checks anomalies.'}</p>
+        <div style="font-size:12px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? '性能目标 + 检测解析报告/图谱 + 原料限制' : 'Targets + Lab Report/Spectra + Limits'}</div>
+        <div style="font-size:12px;margin-top:4px;"><span class="badge b-slate">${zh ? '可选' : 'Opt'}</span> ${zh ? '竞品 TDS / MSDS' : 'Competitor TDS / MSDS'}</div>
+      </div>
+
+      <div class="entry-option ${!isA ? 'sel-b' : ''}" onclick="setEntry('B')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:15px;color:var(--emerald);">${zh ? '入口 B：已有配方优化（有历史实验）' : 'Entry B: Formulation Optimization'}</strong>
+          <span class="badge ${!isA ? 'b-green' : 'b-slate'}">${!isA ? (zh ? '当前选中' : 'Selected') : (zh ? '切换' : 'Select')}</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;">${zh ? '上传本厂已有配方单与历史实测记录（或从私有历史库调取），跳过竞品图谱解析，定向优化性能短板。' : 'Upload existing factory formula & test records (or import from private library), skipping competitor spectra.'}</p>
+        <div style="font-size:12px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? '性能目标 + 基准配方 + 工艺 + 历史实测' : 'Targets + Formula + Process + Results'}</div>
+        <div style="font-size:12px;margin-top:4px;"><span class="badge b-slate">${zh ? '可选' : 'Opt'}</span> ${zh ? '原料批次 COA / 失败记录' : 'Lot COA / Failure Logs'}</div>
+      </div>
+    </div>
+
+    ${isA ? `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${zh ? '上传非结构化检测资料（模拟将 PDF/图谱转为结构化数据）' : 'Upload Unstructured Lab Files (Simulate PDF/Spectra Ingestion)'}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${state.filesUploaded ? `<span class="badge b-green">✓ ${zh ? '已就绪，可点击右上角启动 AI' : 'Ready for AI'}</span><button class="btn btn-sm btn-ghost" onclick="resetUpload('A')">${zh ? '清空重演' : 'Reset'}</button>` : `<span class="badge b-amber">${zh ? '等待上传必选资料' : 'Upload Required'}</span>`}
+        </div>
+      </div>
+      ${!state.filesUploaded ? `
+        <div class="dropzone" onclick="simulateUpload()">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:6px;">${zh ? '点击此处模拟上传：第三方检测报告 PDF + FTIR 光谱图 + 可选 TDS' : 'Click Here to Simulate Upload: Lab Analysis PDF + FTIR Spectrum + Optional TDS'}</div>
+          <div style="font-size:12.5px;color:var(--text-2);">${zh ? '支持 PDF、PNG、JPG 原件；上传后自动沉淀至「文档与证据资料库」，并交由 M2 AI 提取与双重查错' : 'Supports PDF/PNG/JPG; auto-archived to Docs & Evidence Library and parsed by M2 AI'}</div>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;background:var(--subtle);font-size:12.5px;gap:10px;flex-wrap:wrap;">
+          <span style="color:var(--text-2);">${zh ? '如果该竞品报告已在系统中归档，可免重复上传直接复用：' : 'Or reuse archived benchmark reports directly:'}</span>
+          <button class="btn btn-sm btn-ghost" onclick="selectLibraryA()">${zh ? '从「文档与证据资料库」一键调取 DF-X 报告与图谱' : 'Reuse DF-X Report from Docs Library'}</button>
+        </div>
+      ` : `
+        <div class="grid-3">
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);">
+            <div style="font-size:11.5px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? '第三方检测解析报告' : 'Lab Analysis Report'}</div>
+            <div style="font-weight:700;margin-top:6px;">Lab_Analysis_DF-X.pdf</div>
+            <div style="font-size:12px;color:var(--emerald);margin-top:3px;">✓ 1.4 MB · ${zh ? '已上传待 AI 解析' : 'Uploaded'}</div>
+          </div>
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);">
+            <div style="font-size:11.5px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? 'FTIR 红外光谱与峰表' : 'FTIR Spectrum'}</div>
+            <div style="font-weight:700;margin-top:6px;">FTIR_DF-X_Spectrum.png</div>
+            <div style="font-size:12px;color:var(--emerald);margin-top:3px;">✓ 620 KB · ${zh ? '已上传待 AI 解析' : 'Uploaded'}</div>
+          </div>
+          <div class="tile">
+            <div style="font-size:11.5px;"><span class="badge b-slate">${zh ? '可选' : 'Opt'}</span> ${zh ? '竞品 TDS 资料' : 'Competitor TDS'}</div>
+            <div style="font-weight:700;margin-top:6px;">DF-X_TDS_Page1.pdf</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:3px;">✓ 310 KB · ${zh ? '参考证据' : 'Reference'}</div>
+          </div>
+        </div>
+      `}
+    </div>
+    ` : `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${zh ? '上传已有配方与历史实测资料（或从本企业私有库调取）' : 'Upload Existing Formula & Lab Records (or Import from Private Library)'}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${state.filesUploadedB ? `<span class="badge b-green">✓ ${state.bSourceMode==='library' ? (zh ? '已从私有库调取 DF008' : 'Imported DF008') : (zh ? '已上传 3 份资料，待 AI 提取' : '3 Files Uploaded')}</span><button class="btn btn-sm btn-ghost" onclick="resetUpload('B')">${zh ? '清空重演' : 'Reset'}</button>` : `<span class="badge b-amber">${zh ? '等待上传或选择基准配方' : 'Upload or Select Required'}</span>`}
+        </div>
+      </div>
+      ${!state.filesUploadedB ? `
+        <div class="dropzone" style="border-color:#6ee7b7;background:var(--emerald-soft);" onclick="simulateUploadB()">
+          <div style="font-size:15px;font-weight:700;color:var(--emerald);margin-bottom:6px;">${zh ? '点击此处模拟上传：已有配方单 Excel + 历史实测报告 + 原料批次 COA' : 'Click Here to Simulate Upload: Baseline Formula Excel + Lab Report + Lot COA'}</div>
+          <div style="font-size:12.5px;color:var(--text-2);">${zh ? '支持工厂现有 Excel 配方表、实验记录扫描件与 PDF；上传后由 AI 自动转为结构化基准数据' : 'Supports factory Excel sheets, lab logs & PDFs; AI converts them into structured baseline data'}</div>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;background:var(--subtle);font-size:12.5px;">
+          <span style="color:var(--text-2);">${zh ? '如果该配方已沉淀在系统中，也可免上传直接调用：' : 'Or import an existing archived run directly:'}</span>
+          <button class="btn btn-sm btn-ghost" onclick="selectLibraryB()">${zh ? '从「历史实验与测试结果库」调取 DF008 / APP008' : 'Import DF008 / APP008 from Runs Library'}</button>
+        </div>
+      ` : (state.bSourceMode === 'uploaded' ? `
+        <div class="grid-3">
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);">
+            <div style="font-size:11.5px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? '本厂基准配方与工艺单' : 'Baseline Formula Sheet'}</div>
+            <div style="font-weight:700;margin-top:6px;">DF008_配方工艺记录表.xlsx</div>
+            <div style="font-size:12px;color:var(--emerald);margin-top:3px;">✓ 86 KB · ${zh ? '已上传待 AI 结构化' : 'Uploaded'}</div>
+          </div>
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);">
+            <div style="font-size:11.5px;"><span class="badge b-rose">${zh ? '必选' : 'Req'}</span> ${zh ? '历史应用实测报告' : 'Historical Lab Results'}</div>
+            <div style="font-weight:700;margin-top:6px;">APP008_消泡缩孔实测.pdf</div>
+            <div style="font-size:12px;color:var(--emerald);margin-top:3px;">✓ 420 KB · ${zh ? '已上传待 AI 提取' : 'Uploaded'}</div>
+          </div>
+          <div class="tile">
+            <div style="font-size:11.5px;"><span class="badge b-slate">${zh ? '可选' : 'Opt'}</span> ${zh ? '原料批次来料质检 COA' : 'Raw Material Lot COA'}</div>
+            <div style="font-weight:700;margin-top:6px;">PDMS_LotA01_COA.pdf</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:3px;">✓ 195 KB · ${zh ? '用于核查批间差异' : 'For lot check'}</div>
+          </div>
+        </div>
+      ` : `
+        <div class="grid-3">
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);"><div style="font-size:11.5px;color:var(--text-2);">${zh ? '已调用私有库基准配方' : 'Imported Baseline'}</div><div style="font-weight:700;margin-top:4px;">DF008 (PDMS 8% · 1000g)</div></div>
+          <div class="tile" style="background:var(--emerald-soft);border-color:var(--emerald-border);"><div style="font-size:11.5px;color:var(--text-2);">${zh ? '绑定基础涂料母批' : 'Base Coating'}</div><div style="font-weight:700;margin-top:4px;">BASE-ACRYLIC-WHITE-V1</div></div>
+          <div class="tile" style="background:var(--rose-soft);border-color:var(--rose-border);"><div style="font-size:11.5px;color:var(--rose);">${zh ? '历史实测痛点 (APP008)' : 'Current Gap'}</div><div style="font-weight:700;color:var(--rose);margin-top:4px;">${zh ? '泡沫 34 mL · 缩孔 1 个' : 'Foam 34 mL · 1 Crater'}</div></div>
+        </div>
+      `)}
+    </div>
+    `}
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">${zh ? '性能目标与允许调整约束（锁定供 M5 校验）' : 'Performance Targets & Allowed Bounds'}</div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>${zh ? '性能指标' : 'Metric'}</th><th>${zh ? '优先级' : 'Priority'}</th><th>${zh ? '目标值' : 'Target'}</th><th>${zh ? '绑定方法版本' : 'Method'}</th><th>${zh ? '允许调整范围' : 'Allowed Bounds'}</th></tr></thead>
+        <tbody>
+          <tr><td><strong>${zh ? '残余泡沫体积' : 'Residual Foam'}</strong></td><td><span class="badge b-blue">${zh ? '主要目标' : 'Primary'}</span></td><td><strong>≤ 20 mL</strong></td><td><code>泡沫法-2026-11-10</code></td><td rowspan="2" style="background:#fafbfd;"><strong>PDMS 型号A：</strong><code>8% – 12%</code> (${zh ? '初始水等量补偿至 1000g' : 'DI water balances to 1000g'})</td></tr>
+          <tr><td><strong>${zh ? '涂膜缩孔数量' : 'Crater Count'}</strong></td><td><span class="badge b-rose">${zh ? '必须满足' : 'Must Have'}</span></td><td><strong>= 0 /100cm²</strong></td><td><code>缩孔法-2026-11-10</code></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+// ==================== STEP 2: M2 VERIFY & AI CROSS-CHECK ====================
+function renderM2() {
+  const zh = state.lang === 'zh';
+  if (state.entry === 'B') {
+    const m2bSteps = zh ? [
+      '读取上传的 DF008_配方工艺记录表.xlsx 与 APP008_消泡缩孔实测.pdf（优化路径自动跳过竞品图谱解析）...',
+      'AI 自动将工厂原始表格转为结构化配方，对齐企业原料主档并校验总投料 1000 g 质量平衡...',
+      '核查来料 COA（批号 A-01）与母批版本（BASE-ACRYLIC-WHITE-V1）→ 锁定优化短板：泡沫超标 +14 mL、缩孔 +1！'
+    ] : [
+      'Reading uploaded DF008_Formula.xlsx & APP008_Test_Report.pdf (skipping competitor spectra)...',
+      'AI converting factory Excel into structured formula & validating 1000 g mass balance...',
+      'Verified Lot A-01 COA & Base Coating version → Flagged gaps: Foam +14 mL, Craters +1!'
+    ];
+    document.getElementById('v_m2').innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">${zh ? '第 2 步（M2）：历史基准配方结构化提取与核对' : 'Step 2 (M2): Baseline Formula Extraction & Verification'}</h1>
+          <p class="page-sub">${zh ? '优化路径自动跳过竞品图谱解析，由 AI 将本厂配方表与实测记录结构化并核对来料批次，工程师确认后即可进入 AI 优化。' : 'Skips competitor spectra; AI structures factory baseline files & verifies lot COA before optimization.'}</p>
+        </div>
+        <button class="btn btn-accent" ${!state.m2Done ? 'disabled' : ''} onclick="runM4Ai(false)">${zh ? '核对无误 → 启动 AI 生成优化方案 →' : 'Verified → Launch AI Optimization →'}</button>
+      </div>
+      <div class="ai-console">
+        <div class="ai-console-head">
+          <div class="ai-pulse"><span class="ai-dot ${state.m2Done ? 'done' : ''}"></span><span>${state.m2Done ? (zh ? 'AI 已完成本厂配方结构化提取与基准核查' : 'AI Baseline Structuring & Check Complete') : (zh ? 'AI 正在将上传的工厂配方单与实测记录转为结构化数据...' : 'AI structuring uploaded factory formula & test records...')}</span></div>
+          ${state.m2Done ? `<button class="btn btn-sm btn-ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="runM2Ai()">${zh ? '重播 AI 提取过程' : 'Replay'}</button>` : ''}
+        </div>
+        <div class="ai-steps">
+          ${m2bSteps.map((txt, idx) => {
+            const st = idx < state.m2Step ? 'done' : (idx === state.m2Step ? 'running' : '');
+            const icon = st === 'running' ? '<span class="spinner"></span>' : (st === 'done' ? '✓' : '○');
+            return `<div class="ai-step ${st}">${icon} <span>${txt}</span></div>`;
+          }).join('')}
+        </div>
+      </div>
+      ${state.m2Done ? `
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div class="card-title">${zh ? '基准实验 DF008 结构化投料与工艺（可核对）' : 'Baseline DF008 Formula & Process'}</div><span class="badge b-green">${zh ? '本厂实测' : 'Actual Run'}</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${zh ? '步骤' : 'Step'}</th><th>${zh ? '原料' : 'Ingredient'}</th><th>${zh ? '实际投料' : 'Amount'}</th><th>${zh ? '工艺' : 'Process'}</th></tr></thead>
+            <tbody>
+              <tr><td>Step 1</td><td>${zh ? '去离子水 (初始)' : 'DI Water'}</td><td>820 g</td><td>25°C, 500 rpm, 5m</td></tr>
+              <tr><td>Step 2</td><td><strong>PDMS 型号A (批号 A-01)</strong></td><td><strong>80 g (8%)</strong></td><td>25°C, 500 rpm, 10m</td></tr>
+              <tr><td>Step 2</td><td>${zh ? '疏水气相二氧化硅 B / 乳化剂 C' : 'Silica B / Emulsifier C'}</td><td>10 g / 20 g</td><td>—</td></tr>
+              <tr><td>Step 3</td><td>${zh ? '（主分散阶段）' : '(Main Dispersion)'}</td><td>—</td><td><strong>25°C, 1500 rpm, 15m</strong></td></tr>
+              <tr><td>Step 4</td><td>${zh ? '去离子水 (末段)' : 'DI Water (Final)'}</td><td>70 g</td><td>25°C, 500 rpm, 5m</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">${zh ? '历史实测短板 (APP008) 与原料批次状态' : 'Baseline Gaps & Material Lot Check'}</div></div>
+          <div class="table-wrap" style="margin-bottom:14px;"><table>
+            <thead><tr><th>${zh ? '指标' : 'Metric'}</th><th>APP008</th><th>${zh ? '目标' : 'Target'}</th><th>${zh ? '差距' : 'Gap'}</th></tr></thead>
+            <tbody>
+              <tr class="row-error"><td><strong>${zh ? '残余泡沫' : 'Foam'}</strong></td><td>34 mL</td><td>≤ 20 mL</td><td><span class="diff-neg">+14 mL</span></td></tr>
+              <tr class="row-error"><td><strong>${zh ? '涂膜缩孔' : 'Craters'}</strong></td><td>1</td><td>= 0</td><td><span class="diff-neg">+1</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="tile" style="font-size:12.5px;color:var(--text-2);">
+            ✓ ${zh ? '批号 A-01 来料质检 COA 与主档一致（1000 mm²/s @25°C）' : 'Lot A-01 COA verified (1000 mm²/s @25°C)'}<br/>
+            ✓ ${zh ? '母批 BASE-ACRYLIC-WHITE-V1 版本一致可比' : 'Base coating masterbatch comparable'}
+          </div>
+        </div>
+      </div>` : ''}`;
+    return;
+  }
+
+  const m2Steps = zh ? [
+    '多模态大模型读取 Lab_Analysis_DF-X.pdf 与 FTIR 光谱（定位 2960 / 1260 / 1090 cm⁻¹ 特征峰）...',
+    '自动将非结构化 PDF 转化为结构化字段（PDMS 8–12%、二氧化硅 1–2%、乳化剂 2–3%、运动黏度 1000 mm²/s）...',
+    'AI 双重交叉查错：比对报告成分与 1010 mPa·s 实测黏度 → 标出 1 处明显物理异常！'
+  ] : [
+    'Multimodal VLM reading Lab_Analysis_DF-X.pdf & FTIR peaks (2960 / 1260 / 1090 cm⁻¹)...',
+    'Converting unstructured PDF into structured fields (PDMS 8–12%, Silica 1–2%, Emulsifier 2–3%)...',
+    'AI Cross-Check: Comparing report vs 1010 mPa·s neat viscosity → 1 anomaly flagged!'
+  ];
+
+  const rows = [
+    { name: zh ? '聚二甲基硅氧烷 (PDMS)' : 'PDMS', val: '8% – 12% (wt)', tier: zh ? '解析推测' : 'Lab Inference', warn: '' },
+    { name: zh ? '疏水气相二氧化硅' : 'Fumed Silica', val: '1% – 2% (wt)', tier: zh ? '解析推测' : 'Lab Inference', warn: '' },
+    { name: zh ? '非离子聚醚乳化剂' : 'Nonionic Emulsifier', val: '2% – 3% (wt)', tier: zh ? '解析推测' : 'Lab Inference', warn: '' },
+    { name: zh ? '硅油运动黏度 (TDS)' : 'PDMS Kinematic Visc', val: '1000 mm²/s (25°C)', tier: zh ? '供应商声明' : 'Supplier TDS', warn: zh ? '单位 mm²/s 不可与 mPa·s 混比' : 'mm²/s ≠ mPa·s' }
+  ];
+
+  document.getElementById('v_m2').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '第 2 步（M2）：AI 提取转化、双重查错与人工核对' : 'Step 2 (M2): AI Extraction, Cross-Check & Verification'}</h1>
+        <p class="page-sub">${zh ? 'AI 将上传的非结构化报告转化为右侧可编辑的结构化字段，并对检测报告做交叉查错；工程师核对确认后进入下一步。' : 'AI converts unstructured PDFs into structured fields and flags anomalies for engineer sign-off.'}</p>
+      </div>
+      <button class="btn btn-accent" ${!state.m2Done ? 'disabled' : ''} onclick="runM4Ai(false)">${zh ? '全部核对入库 → 启动 AI 生成方案 →' : 'Confirm & Launch AI Plan Gen →'}</button>
+    </div>
+
+    <div class="ai-console">
+      <div class="ai-console-head">
+        <div class="ai-pulse"><span class="ai-dot ${state.m2Done ? 'done' : ''}"></span><span>${state.m2Done ? (zh ? 'AI 非结构化解析与双重查错已完成' : 'AI Parse & Cross-Check Complete') : (zh ? 'AI 正在将非结构化 PDF/图谱转化为结构化数据...' : 'AI converting unstructured PDF/spectra into structured data...')}</span></div>
+        ${state.m2Done ? `<button class="btn btn-sm btn-ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="runM2Ai()">${zh ? '重播 AI 解析过程' : 'Replay'}</button>` : ''}
+      </div>
+      <div class="ai-steps">
+        ${m2Steps.map((txt, idx) => {
+          const st = idx < state.m2Step ? (idx === 2 ? 'warn' : 'done') : (idx === state.m2Step ? 'running' : '');
+          const icon = st === 'running' ? '<span class="spinner"></span>' : (st === 'warn' ? '⚠' : (st === 'done' ? '✓' : '○'));
+          return `<div class="ai-step ${st}">${icon} <span>${txt}</span></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${state.m2Done ? `
+      ${state.anomalyState === 'pending' ? `
+      <div class="callout callout-amber">
+        <div style="font-weight:800;">!</div>
+        <div style="flex:1;">
+          <strong>${zh ? 'AI 双重交叉查错提示（请工程师确认）' : 'AI Cross-Check Alert'}</strong><br/>
+          ${zh ? '检测报告未检出增稠剂，但对标原样黏度达 1010 mPa·s（普通低黏度硅油乳液通常 < 300 mPa·s），提示可能使用了高黏度硅油或漏检增稠剂。' : 'No thickener reported, yet neat viscosity is 1010 mPa·s—suggesting high-viscosity PDMS or missed trace thickener.'}
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button class="btn btn-sm btn-primary" onclick="state.anomalyState='adopted';renderM2();">${zh ? '采纳提示，写入本轮假设' : 'Adopt into Hypotheses'}</button>
+            <button class="btn btn-sm btn-ghost" onclick="state.anomalyState='ignored';renderM2();">${zh ? '已知悉，按原报告继续' : 'Acknowledge'}</button>
+          </div>
+        </div>
+      </div>` : `<div class="callout callout-emerald"><strong>✓ ${zh ? 'AI 交叉查错提示已由工程师复核处理。' : 'AI cross-check alert reviewed by engineer.'}</strong></div>`}
+
+      <div class="grid-2">
+        <div class="doc-frame">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px;"><span><strong>Lab_Analysis_DF-X.pdf</strong> (Page 1)</span><span class="badge b-slate">${zh ? '原始文件' : 'Original'}</span></div>
+          <div class="doc-sheet">
+            <div style="text-align:center;font-weight:700;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px;">${zh ? '第三方材料成分分析报告（示例）' : 'Lab Analysis Report (Demo)'}</div>
+            <ul style="margin-left:18px;"><li><span class="hl">PDMS: ~8% – 12%</span></li><li><span class="hl">${zh ? '疏水气相二氧化硅' : 'Fumed Silica'}: ~1% – 2%</span></li><li><span class="hl">${zh ? '非离子乳化剂' : 'Emulsifier'}: ~2% – 3%</span></li></ul>
+            <svg viewBox="0 0 460 140" style="width:100%;height:auto;margin-top:10px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;">
+              <line x1="40" y1="118" x2="440" y2="118" stroke="#64748b" stroke-width="1"/>
+              <path d="M 40 25 L 90 27 L 105 72 L 118 27 L 295 30 L 310 88 L 322 32 L 348 106 L 360 48 L 372 102 L 386 30 L 440 30" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="105" y="88" font-size="9.5" text-anchor="middle" fill="#e11d48" font-weight="700">2960 (CH₃)</text>
+              <text x="310" y="102" font-size="9.5" text-anchor="middle" fill="#e11d48" font-weight="700">1260</text>
+              <text x="362" y="116" font-size="9.5" text-anchor="middle" fill="#e11d48" font-weight="700">1090/1020 (Si-O-Si)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head"><div class="card-title">${zh ? 'AI 提取的结构化字段（可编辑确认）' : 'AI Extracted Structured Fields'}</div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${zh ? '组分/属性' : 'Field'}</th><th>${zh ? '提取值' : 'Value'}</th><th>${zh ? '来源' : 'Tier'}</th><th>${zh ? '确认' : 'OK'}</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => `
+                <tr class="${r.warn && !state.verifiedRows[i] ? 'row-warn' : ''}">
+                  <td><strong>${r.name}</strong>${r.warn ? `<div style="font-size:11px;color:var(--amber);">${r.warn}</div>` : ''}</td>
+                  <td><input class="input" value="${r.val}" /></td>
+                  <td><span class="badge ${i < 3 ? 'b-violet' : 'b-slate'}">${r.tier}</span></td>
+                  <td><button class="btn btn-sm ${state.verifiedRows[i] ? 'btn-emerald' : 'btn-ghost'}" onclick="state.verifiedRows[${i}]=!state.verifiedRows[${i}];renderM2();">${state.verifiedRows[i] ? '✓' : (zh ? '待核' : 'Check')}</button></td>
+                </tr>`).join('')}
+            </tbody>
+          </table></div>
+        </div>
+      </div>` : ''}
+  `;
+}
+
+// ==================== STEP 3: M4-M6 AI PLAN GEN & LOCK ====================
+function renderM4() {
+  const zh = state.lang === 'zh';
+  const isA = state.entry === 'A';
+  const isFail = state.m5Mode === 'fail';
+  const basis = zh ? '商品质量 g' : 'as-supplied g';
+
+  const m4Steps = zh ? [
+    `M3 混合检索：从企业库调取 ${state.materials.length} 条原料规格与 ${isA ? '已核对解析报告' : '历史基准 DF008/APP008'}...`,
+    'M4-A 理解项目目标与硬约束（残余泡沫 ≤20 mL、涂膜缩孔 =0、PDMS 8%–12%、总投料 1000 g）...',
+    `M4-B 化学推理：${isA ? '设计下限(8%)与中位(10%高黏度硅油)两组对比探索方案' : '针对 APP008 泡沫超标(+14 mL)，提量 PDMS 至 10% 并平衡初始水'}...`,
+    'M4-C 输出结构化方案卡 → M5 确定性程序校验（单位 / 计量基准 / 用量边界 / 引用真实性）全部通过！'
+  ] : [
+    `M3 Retrieval: Loaded ${state.materials.length} raw materials + ${isA ? 'verified lab report' : 'baseline DF008/APP008'}...`,
+    'M4-A Project Understanding: Foam ≤20 mL, Craters =0, PDMS 8%–12%, Total 1000 g...',
+    `M4-B Chemical Reasoning: ${isA ? 'Designing 8% vs 10% PDMS exploration plans' : 'Raising PDMS to 10% (+20g) to close +14 mL foam gap'}...`,
+    'M4-C Structured Plan Cards → M5 Deterministic Code Validation PASSED!'
+  ];
+
+  document.getElementById('v_m4').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? `第 3 步（M4–M6）：AI 方案生成、程序校验与锁定（第 ${state.round} 轮）` : `Step 3 (M4–M6): AI Plan Generation, M5 Check & Lock (Round ${state.round})`}</h1>
+        <p class="page-sub">${zh ? 'AI 输出结构化配方与工艺 → M5 程序校验防幻觉 → 工程师锁定方案后，才能进入第 4 步去实验室执行。' : 'AI generates formula & process → M5 code validates rules → engineer locks plan before lab execution.'}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-rose-ghost" onclick="state.m5Mode=state.m5Mode==='fail'?'pass':'fail';renderM4();">${isFail ? (zh ? '恢复校验通过' : 'Reset Pass') : (zh ? '模拟 M5 拦截异常' : 'Simulate M5 Block')}</button>
+        <button class="btn btn-accent" ${!state.specLocked ? 'disabled' : ''} onclick="goView('m7', true)">${zh ? '下一步：去实验室填写 M7 实测 →' : 'Next: M7 Lab Execution Entry →'}</button>
+      </div>
+    </div>
+
+    <div class="ai-console">
+      <div class="ai-console-head">
+        <div class="ai-pulse"><span class="ai-dot ${state.m4Done ? 'done' : ''}"></span><span>${state.m4Done ? (zh ? 'AI 配方推理与 M5 确定性程序校验已完成' : 'AI Reasoning & M5 Validation Complete') : (zh ? 'AI 正在检索证据、推导配方工艺并执行程序校验...' : 'AI retrieving evidence, designing formula & running M5 checks...')}</span></div>
+        ${state.m4Done ? `<button class="btn btn-sm btn-ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="runM4Ai(false)">${zh ? '重播 AI 生成过程' : 'Replay'}</button>` : ''}
+      </div>
+      <div class="ai-steps">
+        ${m4Steps.map((txt, idx) => {
+          const st = idx < state.m4Step ? 'done' : (idx === state.m4Step ? 'running' : '');
+          const icon = st === 'running' ? '<span class="spinner"></span>' : (st === 'done' ? '✓' : '○');
+          return `<div class="ai-step ${st}">${icon} <span>${txt}</span></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${state.m4Done ? `
+      ${isFail ? `
+      <div class="callout callout-rose">
+        <div style="font-weight:800;">✕</div>
+        <div style="flex:1;">
+          <strong>${zh ? 'M5 程序校验拦截到 2 项阻断错误（禁止锁定执行 · 自动修订 1/2）' : 'M5 Blocked 2 Errors (Lock Disabled · Retry 1/2)'}</strong>
+          <div style="margin:4px 0 8px;">• PDMS 型号A 占比 14% 超出 12% 上限；• 乳化剂 C 混用了有效质量与商品总量。</div>
+          <button class="btn btn-sm btn-accent" onclick="state.m5Mode='revised';runM4Ai(true);">${zh ? '触发 M4 自动修订 → 观看 AI 修复' : 'Run M4 Auto-Fix'}</button>
+        </div>
+      </div>` : ''}
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div class="card-title">${isA ? (zh ? 'AI 方案 #1：DF008（8% 下限探索）' : 'AI Plan #1: DF008 (8%)') : (zh ? '历史基准：DF008（只读）' : 'Baseline: DF008')}</div><span class="badge b-slate">${isA ? (zh ? '备选方案' : 'Option 1') : (zh ? '基准' : 'Baseline')}</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${zh ? '原料' : 'Ingredient'}</th><th>${zh ? '投料量' : 'Amount'}</th><th>${zh ? '计量基准' : 'Basis'}</th><th>${zh ? '步骤' : 'Step'}</th></tr></thead>
+            <tbody>
+              <tr><td>${zh ? '去离子水 (初始)' : 'DI Water'}</td><td>820 g</td><td>${basis}</td><td>Step 1</td></tr>
+              <tr><td><strong>PDMS 型号A</strong></td><td><strong>80 g (8%)</strong></td><td>${basis}</td><td>Step 2</td></tr>
+              <tr><td>${zh ? '二氧化硅 B / 乳化剂 C' : 'Silica B / Emulsifier C'}</td><td>10 g / 20 g</td><td>${basis}</td><td>Step 2</td></tr>
+              <tr><td>${zh ? '去离子水 (末段)' : 'DI Water (Final)'}</td><td>70 g</td><td>${basis}</td><td>Step 4</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="card" style="border-color:${isFail ? 'var(--rose)' : (state.specLocked ? 'var(--emerald)' : 'var(--accent)')};">
+          <div class="card-head">
+            <div class="card-title">${zh ? `AI 推荐执行方案：DF009 (Round ${state.round})` : `AI Recommended Plan: DF009 (Round ${state.round})`}</div>
+            <span class="badge ${state.specLocked ? 'b-green' : 'b-amber'}">${state.specLocked ? (zh ? '已锁定执行方案' : 'Locked Spec') : (zh ? '请点击下方按钮锁定' : 'Pending Lock')}</span>
+          </div>
+          ${state.customNote ? `<div class="callout callout-blue" style="padding:9px 12px;margin-bottom:10px;font-size:12px;"><strong>${zh ? '已按退回意见修订：' : 'Revised: '}</strong>${state.customNote}</div>` : ''}
+          <div class="table-wrap"><table>
+            <thead><tr><th>${zh ? '原料' : 'Ingredient'}</th><th>${zh ? '投料量' : 'Amount'}</th><th>${zh ? '计量基准' : 'Basis'}</th><th>${zh ? '步骤' : 'Step'}</th></tr></thead>
+            <tbody>
+              <tr><td>${zh ? '去离子水 (初始)' : 'DI Water'}</td><td>${isFail ? '760 g' : '800 g'} ${!isA ? '<span class="diff-neg">-20g</span>' : ''}</td><td>${basis}</td><td>Step 1</td></tr>
+              <tr class="${isFail ? 'row-error' : ''}"><td><strong>PDMS 型号A</strong></td><td><strong>${isFail ? '140 g (14% 越界!)' : '100 g (10%)'}</strong> ${!isA && !isFail ? '<span class="diff-pos">+20g</span>' : ''}</td><td>${basis}</td><td>Step 2</td></tr>
+              <tr class="${isFail ? 'row-error' : ''}"><td>${zh ? '二氧化硅 B / 乳化剂 C' : 'Silica B / Emulsifier C'}</td><td>10 g / 20 g</td><td>${isFail ? '<strong style="color:var(--rose);">有效质量 (!)</strong>' : basis}</td><td>Step 2</td></tr>
+              <tr><td>${zh ? '去离子水 (末段)' : 'DI Water (Final)'}</td><td>70 g</td><td>${basis}</td><td>Step 4</td></tr>
+            </tbody>
+          </table></div>
+          <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;">
+            <span style="color:var(--muted);">${zh ? '点击溯源依据：' : 'Citations:'}</span>
+            <button class="badge b-violet cite-btn" onclick="openCite('lab')">Lab_Analysis_DF-X.pdf</button>
+            <button class="badge b-blue cite-btn" onclick="openCite('app008')">APP008 实测</button>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-emerald" ${isFail ? 'disabled' : ''} onclick="state.specLocked=true;renderAll();showToast('${zh ? '方案已锁定！请点击右上角「下一步：去实验室填写 M7 实测」' : 'Plan locked! Click Next to enter M7 lab results.'}')">
+              ${state.specLocked ? (zh ? '✓ 已锁定（可进入 M7 实验室执行）' : '✓ Locked (Ready for M7)') : (zh ? '审核通过并锁定执行方案' : 'Approve & Lock Plan')}
+            </button>
+            <button class="btn btn-ghost" onclick="state.rejectOpen=!state.rejectOpen;renderM4();">${zh ? '退回让 AI 调整' : 'Request Revision'}</button>
+          </div>
+          ${state.rejectOpen ? `
+            <div style="margin-top:10px;padding:12px;border-radius:8px;background:var(--subtle);">
+              <input class="input" id="rejIn" value="${zh ? '把主分散时间从 15 min 缩短至 12 min，其余配方不变' : 'Shorten dispersion to 12 min'}" />
+              <button class="btn btn-sm btn-accent" style="margin-top:8px;" onclick="state.customNote=document.getElementById('rejIn').value;state.rejectOpen=false;runM4Ai(false);">${zh ? '提交意见并重新生成' : 'Re-run AI'}</button>
+            </div>` : ''}
+        </div>
+      </div>` : ''}
+  `;
+}
+
+// ==================== STEP 4: M7 DEDICATED LAB ENTRY PAGE ====================
+function renderM7() {
+  const zh = state.lang === 'zh';
+  const isFail = state.labRunStatus === 'failed';
+  const isNotTested = state.labCraterStatus === 'not_tested';
+  const selBase = state.baseCoatings.find(b => b.id === state.selectedBaseId) || state.baseCoatings[0];
+
+  document.getElementById('v_m7').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '第 4 步（M7）：实验室真实执行与测试结果录入' : 'Step 4 (M7): Actual Lab Execution & Test Results'}</h1>
+        <p class="page-sub">${zh ? '本页专供实验室工程师填写：系统已从锁定方案 DF009 自动带入投料与工艺草稿，只需核对偏差、选择基础涂料母批并填入实测结果。' : 'Auto-copied from locked plan DF009. Log actual deviations, pick Base Coating Masterbatch, and enter test results.'}</p>
+      </div>
+      <button class="btn btn-accent" onclick="submitM7AndGoM8()">${zh ? '提交本次真实实验 → 进入 M8 结果对比与 AI 复盘 →' : 'Submit Lab Run → Go to M8 Diff & AI Review →'}</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">1. ${zh ? '助剂制备实际记录（已从锁定方案 DF009 复制）' : 'Additive Prep Actuals (Copied from DF009)'}</div>
+        <span class="badge b-blue">${zh ? '总投料：1000 g' : 'Total Input: 1000 g'}</span>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label class="field-label">${zh ? '实验执行状态（支持记录失败实验）' : 'Run Status'}</label>
+          <select class="select" onchange="state.labRunStatus=this.value;renderM7();">
+            <option value="completed" ${!isFail?'selected':''}>${zh ? '正常完成（产出合格样品）' : 'Completed'}</option>
+            <option value="failed" ${isFail?'selected':''}>${zh ? '实验失败 / 中止（如破乳、凝胶）' : 'Failed / Aborted'}</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">${zh ? '实际称量产出 (g)' : 'Actual Output (g)'}</label>
+          <input class="input" type="number" value="${isFail ? 0 : state.labOutput}" onchange="state.labOutput=this.value" ${isFail ? 'disabled' : ''} />
+        </div>
+        <div>
+          <label class="field-label">${zh ? '相对方案的实际偏差或异常说明' : 'Deviations / Failure Note'}</label>
+          <input class="input" value="${isFail ? (zh ? '高速分散时发生破乳分层，未制样' : 'Phase separation during dispersion') : (zh ? '容器残留转移损失 15 g，其余无偏差' : '15g transfer loss, no other deviation')}" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">2. ${zh ? '应用制样记录（一键引用基础涂料母批，省去抄写 7 行）' : 'Application Testing (1-Click Base Coating Masterbatch)'}</div>
+        <button class="btn btn-sm btn-ghost" onclick="state.showMbRows=!state.showMbRows;renderM7();">${state.showMbRows ? (zh ? '收起母批原料' : 'Hide Base Rows') : (zh ? '展开查看母批 7 行原料' : 'Inspect 7 Base Rows')}</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label class="field-label">${zh ? '选择基础涂料母批（来自企业母批库）' : 'Select Base Coating Masterbatch'}</label>
+          <select class="select" onchange="state.selectedBaseId=this.value;renderM7();">
+            ${state.baseCoatings.map(b => `<option value="${b.id}" ${b.id===state.selectedBaseId?'selected':''}>${b.id} · ${b.name}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">${zh ? '待测助剂样品' : 'Additive Sample'}</label>
+          <input class="input" value="DF009 (Round ${state.round})" disabled />
+        </div>
+        <div>
+          <label class="field-label">${zh ? '应用添加量（占总投料）' : 'Dosage (wt%)'}</label>
+          <input class="input" value="0.2% (2g / 1000g)" />
+        </div>
+      </div>
+      ${state.showMbRows ? `<div class="tile" style="margin-top:12px;font-size:12.5px;color:var(--text-2);"><strong>${selBase.id} 明细（共 ${selBase.totalG}g）：</strong>${selBase.summary}</div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">3. ${zh ? '性能测试结果录入（严格区分真实 0 值与未测）' : 'Performance Test Results (Zero vs Not Tested)'}</div>
+        <span class="badge b-green">${zh ? '绑定方法：泡沫法 / 缩孔法-2026-11-10' : 'Methods: Foam / Crater-2026-11-10'}</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">${zh ? '残余泡沫体积实测均值 (mL)（目标 ≤ 20 mL）' : 'Residual Foam Mean (mL) (Target ≤ 20)'}</label>
+          <input class="input" type="number" id="m7Foam" value="${state.labFoam}" ${isFail ? 'disabled' : ''} />
+        </div>
+        <div>
+          <label class="field-label">${zh ? '涂膜缩孔数量（目标 = 0；未测请选未测，绝不填 0）' : 'Crater Count (Target = 0)'}</label>
+          <div style="display:flex;gap:8px;">
+            <select class="select" style="flex:1.2;" onchange="state.labCraterStatus=this.value;renderM7();" ${isFail ? 'disabled' : ''}>
+              <option value="measured" ${state.labCraterStatus==='measured'?'selected':''}>${zh ? '正常实测' : 'Measured'}</option>
+              <option value="not_tested" ${state.labCraterStatus==='not_tested'?'selected':''}>${zh ? '未测 (留空)' : 'Not Tested'}</option>
+              <option value="over_range" ${state.labCraterStatus==='over_range'?'selected':''}>${zh ? '超量程' : 'Over Range'}</option>
+            </select>
+            <input class="input" type="number" id="m7Crater" style="flex:0.8;" value="${isNotTested ? '' : state.labCrater}" ${(isNotTested || isFail) ? 'disabled placeholder="NULL"' : ''} />
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== STEP 5: M8 DEDICATED DIFF & AI REVIEW PAGE ====================
+function renderM8() {
+  const zh = state.lang === 'zh';
+  const foam = state.labFoam;
+  const isNotTested = state.labCraterStatus === 'not_tested';
+  const craterDisp = isNotTested ? (zh ? '未测' : 'Not Tested') : state.labCrater;
+  const passAll = state.labRunStatus === 'completed' && foam <= 20 && !isNotTested && Number(state.labCrater) === 0;
+
+  const m8Steps = zh ? [
+    '确定性程序核查：测试方法版本与母批（BASE-ACRYLIC-WHITE-V1）完全一致，数据具备可比性...',
+    `精确计算可比差值：对比基准 APP008，泡沫由 34 → ${foam} mL，缩孔由 1 → ${craterDisp}...`,
+    'AI 复盘本轮假设成立情况，并生成下轮实验决策建议...'
+  ] : [
+    'Code Check: Test method versions & base coating match baseline (comparable)...',
+    `Computing Deltas vs APP008: Foam 34 → ${foam} mL, Craters 1 → ${craterDisp}...`,
+    'AI evaluating round hypotheses & generating next-round recommendations...'
+  ];
+
+  document.getElementById('v_m8').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? `第 5 步（M8）：实验结果对比与 AI 轮次复盘（第 ${state.round} 轮）` : `Step 5 (M8): Results Diff & AI Review (Round ${state.round})`}</h1>
+        <p class="page-sub">${zh ? '由程序代码精确计算指标差值，再由 AI 复盘假设并给出下轮建议；工程师最终拍板继续优化、复验或达标归档。' : 'Code computes comparable diffs; AI evaluates hypotheses; engineer decides to iterate, retest, or archive.'}</p>
+      </div>
+      <button class="btn btn-ghost" onclick="goView('m7', true)">← ${zh ? '返回修改 M7 实测' : 'Back to M7'}</button>
+    </div>
+
+    <div class="ai-console">
+      <div class="ai-console-head">
+        <div class="ai-pulse"><span class="ai-dot ${state.m8Done ? 'done' : ''}"></span><span>${state.m8Done ? (zh ? 'M8 程序差值核算与 AI 假设复盘已完成' : 'M8 Diff & AI Review Complete') : (zh ? '正在运行 M8 程序差值计算与 AI 复盘...' : 'Running M8 diff & AI review...')}</span></div>
+      </div>
+      <div class="ai-steps">
+        ${m8Steps.map((txt, idx) => {
+          const st = idx < state.m8Step ? 'done' : (idx === state.m8Step ? 'running' : '');
+          const icon = st === 'running' ? '<span class="spinner"></span>' : (st === 'done' ? '✓' : '○');
+          return `<div class="ai-step ${st}">${icon} <span>${txt}</span></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${state.m8Done ? `
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="tile" style="background:#fff;">
+          <div style="font-size:12px;color:var(--text-2);">${zh ? '残余泡沫体积（目标 ≤20 mL）' : 'Residual Foam (Target ≤20)'}</div>
+          <div class="kpi-num" style="color:${foam<=20?'var(--emerald)':'var(--rose)'};">${foam} mL <span class="${foam<=20?'diff-pos':'diff-neg'}">${foam<=34?'-'+(34-foam):'+'+(foam-34)} mL</span></div>
+        </div>
+        <div class="tile" style="background:#fff;">
+          <div style="font-size:12px;color:var(--text-2);">${zh ? '涂膜缩孔数量（目标 = 0）' : 'Dry Film Craters (Target = 0)'}</div>
+          <div class="kpi-num" style="color:${!isNotTested && Number(state.labCrater)===0?'var(--emerald)':'var(--amber)'};">${craterDisp}</div>
+        </div>
+        <div class="tile" style="background:#fff;">
+          <div style="font-size:12px;color:var(--text-2);">${zh ? '本轮综合验收结论' : 'Round Verdict'}</div>
+          <div class="kpi-num" style="color:${passAll?'var(--emerald)':'var(--amber)'};">${passAll ? (zh ? '双目标达成' : 'Targets Met') : (zh ? '需继续迭代' : 'Needs Iteration')}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">${zh ? '历史轮次可比对照表' : 'Comparable Multi-Round Comparison'}</div><span class="badge b-green">✓ ${zh ? '方法与母批版本一致' : 'Comparable'}</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>${zh ? '样品' : 'Sample'}</th><th>PDMS</th><th>${zh ? '残余泡沫 (≤20)' : 'Foam (≤20)'}</th><th>${zh ? '涂膜缩孔 (=0)' : 'Craters (=0)'}</th><th>${zh ? '状态' : 'Status'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>对标 APP-REF</strong></td><td>${zh ? '推测 8–12%' : 'Est. 8–12%'}</td><td>19 mL</td><td>0</td><td><span class="badge b-blue">${zh ? '对标基准' : 'Benchmark'}</span></td></tr>
+            <tr><td>首轮 APP008</td><td>8%</td><td>34 mL <span class="diff-neg">+14</span></td><td>1 <span class="diff-neg">+1</span></td><td><span class="badge b-rose">${zh ? '未达标' : 'Miss'}</span></td></tr>
+            <tr class="${passAll?'row-pass':'row-warn'}"><td><strong>本轮 APP009 (R${state.round})</strong></td><td><strong>10%</strong></td><td><strong>${foam} mL</strong></td><td><strong>${craterDisp}</strong></td><td><span class="badge ${passAll?'b-green':'b-amber'}">${passAll?(zh?'✓ 达标':'✓ Pass'):(zh?'待优化':'Pending')}</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">${zh ? 'AI 假设复盘与工程师最终决策' : 'AI Hypothesis Review & Engineer Decision'}</div></div>
+        <p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px;line-height:1.7;">
+          • <strong>${zh ? '假设验证：' : 'Hypothesis: '}</strong>${zh ? `将 PDMS 型号A 提量至 10% 后，残余泡沫降至 ${foam} mL，验证了「8% 活性物偏低」的假设。` : `Increasing PDMS to 10% reduced foam to ${foam} mL, confirming the active-level hypothesis.`}<br/>
+          • <strong>${zh ? '下一步建议：' : 'Recommendation: '}</strong>${passAll ? (zh ? '已满足对标目标，建议归档沉淀至「对标与历史配方库」或安排 1 次独立重复复验。' : 'Targets met; archive into enterprise library or run 1 repeat verification.') : (zh ? '尚未完全达标，建议点击「进入下一轮优化」让 AI 基于本轮最新实测重新生成方案。' : 'Click Start Next Round to feed these results back into M4.')}
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-accent" onclick="startNextRound()">${zh ? `进入第 ${state.round + 1} 轮优化（回流 M4）` : `Start Round ${state.round + 1} (Loop to M4)`}</button>
+          <button class="btn btn-emerald" onclick="archiveProject()">${zh ? '达标归档 → 沉淀至企业配方库' : 'Archive → Save to Enterprise Library'}</button>
+        </div>
+      </div>` : ''}
+  `;
+}
+
+// ==================== DEDICATED EDITABLE LIBRARIES ====================
+function renderLibMat() {
+  const zh = state.lang === 'zh';
+  const q = state.matSearch.trim().toLowerCase();
+  const list = state.materials.filter(m => !q || (m.name + m.grade + m.role + m.supplier).toLowerCase().includes(q));
+
+  document.getElementById('v_lib_mat').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '企业原料、结构化规格与来料批次库' : 'Raw Materials, Specs & Incoming Lots Library'}</h1>
+        <p class="page-sub">${zh ? '对应架构 3 张核心表（原料主档 + 结构化规格 KV + 来料批次 COA）；支持检索、新增编辑、TDS 一键预填与批次维护，仅限本企业内部调用。' : 'Covers Materials + Structured KV Specs + Incoming Lots COA; private to your internal R&D projects.'}</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-accent" onclick="openMatModal(-1)">+ ${zh ? '新增原料（支持 TDS 自动预填）' : 'Add Material (w/ TDS Auto-Fill)'}</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <input class="input" style="max-width:340px;" placeholder="${zh ? '按原料名称、牌号、功能角色检索...' : 'Search by name, grade, role...'}" value="${state.matSearch}" oninput="state.matSearch=this.value;renderLibMat();" />
+        <span class="badge b-blue">${zh ? `共沉淀 ${state.materials.length} 种原料` : `${state.materials.length} Materials`}</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>ID</th><th>${zh ? '原料 / 牌号 / 供应商' : 'Material / Grade / Supplier'}</th><th>${zh ? '功能角色' : 'Role'}</th>
+          <th>${zh ? '有效/固含' : 'Act/Solid'}</th><th>${zh ? '单价' : 'Price'}</th><th>${zh ? '结构化规格 (KV)' : 'Structured Spec'}</th><th>${zh ? '来料批次 (Lots)' : 'Incoming Lots'}</th><th>${zh ? '操作' : 'Actions'}</th>
+        </tr></thead>
+        <tbody>
+          ${list.map(m => {
+            const i = state.materials.indexOf(m);
+            const lots = m.lots || [];
+            return `
+            <tr>
+              <td><code>${m.id}</code></td>
+              <td><strong>${m.name}</strong><div style="font-size:11.5px;color:var(--muted);">${m.grade} · ${m.supplier}</div></td>
+              <td><span class="badge b-blue">${m.role}</span></td>
+              <td>${m.active !== '' ? m.active + '%' : '—'} / ${m.solid !== '' ? m.solid + '%' : '—'}</td>
+              <td>¥${m.price}/kg</td>
+              <td><code>${m.specName}: ${m.specVal} ${m.specUnit}</code></td>
+              <td><span class="badge b-slate">${lots.length} ${zh ? '批' : 'lots'} · ${lots[0] ? lots[0].lotNo : '—'}</span></td>
+              <td style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-ghost" onclick="openLotModal(${i})">${zh ? '批次 COA' : 'Lots'}</button>
+                <button class="btn btn-sm btn-ghost" onclick="openMatModal(${i})">${zh ? '编辑' : 'Edit'}</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+function renderLibBase() {
+  const zh = state.lang === 'zh';
+  document.getElementById('v_lib_base').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '基础应用体系（母批涂料）库' : 'Base Coating Masterbatch Library'}</h1>
+        <p class="page-sub">${zh ? '一次登记标准基础涂料配方，后续在 M7 应用制样中一键引用，无需每次重复录入 7 行基础原料。' : 'Register standard base coatings once; reuse in M7 application testing with 1 click.'}</p>
+      </div>
+      <button class="btn btn-accent" onclick="openBaseModal()">+ ${zh ? '新增基础涂料母批' : 'Add Base Coating'}</button>
+    </div>
+    ${state.baseCoatings.map(b => `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><code>${b.id}</code> · ${b.name}</div>
+          <span class="badge b-green">${zh ? `母批标准总量：${b.totalG} g` : `Total: ${b.totalG} g`}</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-2);">${b.summary}</div>
+      </div>`).join('')}
+  `;
+}
+
+function renderLibMeth() {
+  const zh = state.lang === 'zh';
+  document.getElementById('v_lib_meth').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '测试方法版本库' : 'Versioned Test Methods Library'}</h1>
+        <p class="page-sub">${zh ? '测试条件变更时自动新建带日期版本，绝不改写历史方法，确保历史实验长期可比。' : 'Condition updates create new dated versions without overwriting historical results.'}</p>
+      </div>
+      <button class="btn btn-accent" onclick="openMethModal()">+ ${zh ? '新建测试方法版本' : 'Add Method Version'}</button>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>${zh ? '方法版本 ID' : 'Version ID'}</th><th>${zh ? '测试指标' : 'Metric'}</th><th>${zh ? '被测对象' : 'Target'}</th><th>${zh ? '操作条件与判定规则' : 'Conditions'}</th><th>${zh ? '单位' : 'Unit'}</th></tr></thead>
+      <tbody>
+        ${state.methods.map(m => `<tr><td><code>${m.id}</code></td><td><strong>${m.metric}</strong></td><td>${m.target}</td><td>${m.cond}</td><td>${m.unit}</td></tr>`).join('')}
+      </tbody>
+    </table></div></div>
+  `;
+}
+
+function renderLibBench() {
+  const zh = state.lang === 'zh';
+  const flagLbl = state.anomalyState === 'adopted' ? (zh ? '已采纳写入假设' : 'Adopted') : (state.anomalyState === 'ignored' ? (zh ? '已人工确认放行' : 'Acknowledged') : (zh ? '待工程师确认' : 'Pending Review'));
+  document.getElementById('v_lib_bench').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '对标竞品库（Benchmark Samples）' : 'Benchmark Samples Library'}</h1>
+        <p class="page-sub">${zh ? '独立沉淀所有对标竞品的表观实测、第三方解析推测组成与 AI 双重交叉查错记录，供后续复刻项目直接检索参考。' : 'Stores competitor samples, observed neat specs, lab analysis summaries, and AI cross-check flags.'}</p>
+      </div>
+      <button class="btn btn-accent" onclick="openBenchModal()">+ ${zh ? '新增对标竞品' : 'Add Benchmark'}</button>
+    </div>
+    ${state.benchmarks.map((b, i) => `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><code>${b.code}</code> · ${b.brand}</div>
+          <span class="badge ${i===0 && state.anomalyState!=='pending' ? 'b-green' : 'b-amber'}">${zh ? 'AI 查错状态：' : 'AI Cross-Check: '}${i===0 ? flagLbl : (zh ? '已核对' : 'Verified')}</span>
+        </div>
+        <div class="grid-3" style="font-size:12.5px;">
+          <div class="tile"><div style="color:var(--muted);margin-bottom:4px;">${zh ? '表观与本体实测' : 'Observed & Neat Specs'}</div><strong>${b.observed}</strong></div>
+          <div class="tile"><div style="color:var(--muted);margin-bottom:4px;">${zh ? '第三方解析推测组成' : 'Lab Analysis Inference'}</div><strong>${b.labSummary}</strong></div>
+          <div class="tile"><div style="color:var(--muted);margin-bottom:4px;">${zh ? '应用对标性能 & AI 异常提示' : 'App Perf & AI Flag'}</div><strong>${b.appPerf}</strong><div style="color:var(--amber);margin-top:4px;">⚠ ${b.flagNote}</div></div>
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+function renderLibRuns() {
+  const zh = state.lang === 'zh';
+  document.getElementById('v_lib_runs').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '历史实验与测试结果库（制备 + 应用 + 实测台账）' : 'Historical Lab Runs & Test Results Ledger'}</h1>
+        <p class="page-sub">${zh ? 'M7 每次提交的真实制备（含失败中止）、应用制样母批与绑定方法版本的实测结果都会自动沉淀于此；入口 B 可直接调用作优化基准，免重复录入。' : 'Auto-persists every M7 synthesis run (including failed runs), base coating, and method-versioned test result.'}</p>
+      </div>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr>
+        <th>${zh ? '制备 / 应用编号' : 'Run / App ID'}</th><th>${zh ? '执行状态' : 'Run Status'}</th><th>${zh ? '关键配方与批次' : 'Formula & Lot'}</th>
+        <th>${zh ? '应用母批' : 'Base Coating'}</th><th>${zh ? '残余泡沫（方法版本）' : 'Foam (Method)'}</th><th>${zh ? '涂膜缩孔（状态）' : 'Craters (Status)'}</th><th>${zh ? '结论' : 'Verdict'}</th><th>${zh ? '操作' : 'Action'}</th>
+      </tr></thead>
+      <tbody>
+        ${state.experimentRuns.map(r => `
+          <tr class="${r.runStatus==='失败中止'?'row-error':(r.verdict.includes('达标')||r.verdict.includes('归档')?'row-pass':'')}">
+            <td><strong>${r.runCode}</strong> / <code>${r.appCode}</code><div style="font-size:11px;color:var(--muted);">${r.date} · ${r.specRef}</div></td>
+            <td><span class="badge ${r.runStatus==='失败中止'?'b-rose':'b-green'}">${r.runStatus}</span></td>
+            <td>${r.pdms}</td>
+            <td><code>${r.baseId}</code></td>
+            <td><strong>${r.foamVal}</strong><div style="font-size:11px;color:var(--muted);">${r.foamMethod}</div></td>
+            <td><strong>${r.craterVal}</strong> <span class="badge b-slate">${r.craterStatus}</span></td>
+            <td><span class="badge ${r.verdict.includes('达标')||r.verdict.includes('归档')?'b-green':(r.verdict.includes('未')||r.verdict.includes('失败')?'b-rose':'b-amber')}">${r.verdict}</span></td>
+            <td><button class="btn btn-sm btn-ghost" onclick="useRunAsEntryB('${r.runCode}')">${zh ? '用作优化基准' : 'Use as Baseline'}</button></td>
+          </tr>`).join('')}
+      </tbody>
+    </table></div></div>
+  `;
+}
+
+function renderLibDocs() {
+  const zh = state.lang === 'zh';
+  const q = state.docSearch.trim().toLowerCase();
+  const list = state.documents.filter(d => !q || (d.name + d.docType + d.linked + d.summary).toLowerCase().includes(q));
+  document.getElementById('v_lib_docs').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${zh ? '文档原件与证据资料库（Documents & Evidence）' : 'Documents & Evidence Repository'}</h1>
+        <p class="page-sub">${zh ? '所有在 M1/M2 上传过的检测报告 PDF、图谱、TDS、COA 与历史配方表均自动沉淀于此，后续新项目可直接复用或溯源，绝不重复上传。' : 'All uploaded PDFs, spectra, TDS, COA & Excel logs are archived here for one-click reuse and auditability.'}</p>
+      </div>
+      <button class="btn btn-accent" onclick="openDocModal()">+ ${zh ? '上传归档新资料' : 'Archive New File'}</button>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <input class="input" style="max-width:340px;" placeholder="${zh ? '按文件名、文档类型、关联对象检索...' : 'Search filename, type, linked entity...'}" value="${state.docSearch}" oninput="state.docSearch=this.value;renderLibDocs();" />
+        <span class="badge b-blue">${zh ? `共沉淀 ${state.documents.length} 份原件` : `${state.documents.length} Files`}</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>${zh ? '原始文件名' : 'Filename'}</th><th>${zh ? '文档类型' : 'Doc Type'}</th><th>${zh ? '关联对象' : 'Linked To'}</th><th>${zh ? '证据层级' : 'Tier'}</th><th>${zh ? '核对状态' : 'Review'}</th><th>${zh ? '提取摘要' : 'Summary'}</th></tr></thead>
+        <tbody>
+          ${list.map(d => `
+            <tr>
+              <td><code>${d.id}</code></td>
+              <td><strong>${d.name}</strong></td>
+              <td><span class="badge b-slate">${d.docType}</span></td>
+              <td>${d.linked}</td>
+              <td><span class="badge ${d.tier==='本厂实测'?'b-green':(d.tier==='解析推测'?'b-violet':'b-blue')}">${d.tier}</span></td>
+              <td><span class="badge ${d.status==='已核对'?'b-green':'b-amber'}">${d.status}</span></td>
+              <td><button class="btn btn-sm btn-ghost" onclick="openDocSummary('${d.id}')">${zh ? '查看摘要' : 'Inspect'}</button></td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderChrome(); renderM1(); renderM2(); renderM4(); renderM7(); renderM8();
+  renderLibMat(); renderLibBase(); renderLibMeth(); renderLibBench(); renderLibRuns(); renderLibDocs();
+}
+
+// ==================== ACTIONS & MODALS ====================
+function setLang(l) { state.lang = l; renderAll(); }
+function setEntry(e) {
+  clearTimers(); state.entry = e;
+  state.m2Done = false; state.m2Step = -1;
+  state.m4Done = false; state.m4Step = -1;
+  state.specLocked = false; state.m5Mode = 'pass';
+  renderAll();
+}
+function upsertDoc(doc) {
+  if (!state.documents.some(d => d.name === doc.name)) {
+    state.documents.unshift({ id: 'DOC-00' + (state.documents.length + 1), ...doc });
+  }
+}
+function simulateUpload() {
+  state.filesUploaded = true;
+  state.aSourceMode = 'uploaded';
+  upsertDoc({ name: 'Lab_Analysis_DF-X.pdf', docType: '检测解析报告', linked: 'DF-X-B01', tier: '解析推测', status: '待核对', summary: 'FTIR/TGA 推测 PDMS 8–12%、疏水气相二氧化硅 1–2%、非离子乳化剂 2–3%。' });
+  upsertDoc({ name: 'FTIR_DF-X_Spectrum.png', docType: 'FTIR 光谱图', linked: 'DF-X-B01', tier: '解析推测', status: '待核对', summary: '2960 / 1260 / 1090 cm⁻¹ 聚硅氧烷特征吸收峰。' });
+  upsertDoc({ name: 'DF-X_TDS_Page1.pdf', docType: '竞品 TDS', linked: 'DF-X-B01', tier: '供应商声明', status: '待核对', summary: '标称水性有机硅消泡剂，建议添加量 0.1–0.5%。' });
+  renderAll();
+  showToast(state.lang === 'zh' ? '已上传 3 份资料并自动沉淀至左侧「文档与证据资料库」（计数已更新）！' : '3 files uploaded & archived to Docs Library!');
+}
+function selectLibraryA() {
+  state.filesUploaded = true;
+  state.aSourceMode = 'library';
+  upsertDoc({ name: 'Lab_Analysis_DF-X.pdf', docType: '检测解析报告', linked: 'DF-X-B01', tier: '解析推测', status: '已核对', summary: 'FTIR/TGA 推测 PDMS 8–12%、疏水气相二氧化硅 1–2%、非离子乳化剂 2–3%。' });
+  upsertDoc({ name: 'FTIR_DF-X_Spectrum.png', docType: 'FTIR 光谱图', linked: 'DF-X-B01', tier: '解析推测', status: '已核对', summary: '2960 / 1260 / 1090 cm⁻¹ 聚硅氧烷特征吸收峰。' });
+  renderAll();
+  showToast(state.lang === 'zh' ? '已从「文档与证据资料库」一键调取 DF-X 报告与图谱，无需重复上传！' : 'Reused DF-X report from Docs Library!');
+}
+function simulateUploadB() {
+  state.filesUploadedB = true;
+  state.bSourceMode = 'uploaded';
+  upsertDoc({ name: 'DF008_配方工艺记录表.xlsx', docType: '历史配方表', linked: 'DF008', tier: '本厂实测', status: '待核对', summary: 'PDMS 8% (80g) + 初始水 820g + 二氧化硅 10g + 乳化剂 20g + 末段水 70g。' });
+  renderAll();
+  showToast(state.lang === 'zh' ? '已上传 3 份本厂资料并同步至「文档与证据资料库」，点击右上角启动 AI 提取！' : '3 factory files uploaded & synced to Docs Library!');
+}
+function selectLibraryB() {
+  state.filesUploadedB = true;
+  state.bSourceMode = 'library';
+  renderAll();
+  showToast(state.lang === 'zh' ? '已从「历史实验与测试结果库」调取 DF008 / APP008，免重复上传！' : 'Imported DF008 / APP008 from Runs Library!');
+}
+function useRunAsEntryB(code) {
+  state.entry = 'B'; state.filesUploadedB = true; state.bSourceMode = 'library';
+  state.m2Done = false; state.m2Step = -1;
+  goView('m1', true);
+  showToast(state.lang === 'zh' ? `已将历史实测 ${code} 设为入口 B 优化基准！` : `Set ${code} as Entry B baseline!`);
+}
+function resetUpload(path) {
+  if (path === 'A') { state.filesUploaded = false; state.aSourceMode = 'none'; }
+  else { state.filesUploadedB = false; state.bSourceMode = 'none'; }
+  state.m2Done = false; state.m2Step = -1;
+  renderAll();
+}
+function submitM7AndGoM8() {
+  if (state.labRunStatus === 'completed') {
+    state.labFoam = parseFloat(document.getElementById('m7Foam').value) || 0;
+    if (state.labCraterStatus !== 'not_tested') state.labCrater = parseInt(document.getElementById('m7Crater').value, 10) || 0;
+  }
+  state.m7Submitted = true;
+  const isFail = state.labRunStatus === 'failed';
+  const isNotTested = state.labCraterStatus === 'not_tested';
+  const passAll = !isFail && state.labFoam <= 20 && !isNotTested && Number(state.labCrater) === 0;
+  const runCode = `DF009-R${state.round}`;
+  const existingIdx = state.experimentRuns.findIndex(r => r.runCode === runCode);
+  const rec = {
+    runCode, appCode: isFail ? '未制样' : `APP009-R${state.round}`, specRef: `Spec-R${state.round}`,
+    runStatus: isFail ? '失败中止' : '正常完成', pdms: '10% (100g · 批号A-01)',
+    baseId: state.selectedBaseId,
+    foamVal: isFail ? '—' : `${state.labFoam} mL`, foamMethod: '泡沫法-2026-11-10',
+    craterVal: isFail ? '—' : (isNotTested ? 'NULL' : String(state.labCrater)),
+    craterStatus: isFail ? '未测' : (isNotTested ? '未测(留空)' : (state.labCraterStatus === 'over_range' ? '超量程' : '正常实测')),
+    verdict: isFail ? '实验失败' : (passAll ? '双目标达标' : '待继续优化'),
+    date: '2026-11-29'
+  };
+  if (existingIdx >= 0) state.experimentRuns[existingIdx] = rec; else state.experimentRuns.unshift(rec);
+  showToast(state.lang === 'zh' ? `实测记录 ${runCode} 已自动沉淀至左侧「历史实验与测试结果库」！` : `Saved ${runCode} to Runs & Test Results Library!`);
+  runM8Ai();
+}
+function startNextRound() {
+  state.round += 1;
+  state.m7Submitted = false; state.m8Done = false;
+  runM4Ai(false);
+  showToast(state.lang === 'zh' ? `已进入第 ${state.round} 轮迭代，AI 正在结合上轮最新实测重新生成方案！` : `Started Round ${state.round} with latest lab results!`);
+}
+function archiveProject() {
+  state.archived = true;
+  const runCode = `DF009-R${state.round}`;
+  const target = state.experimentRuns.find(r => r.runCode === runCode);
+  if (target) target.verdict = '已归档沉淀';
+  else state.experimentRuns.unshift({
+    runCode, appCode: `APP009-R${state.round}`, specRef: `Spec-R${state.round}`,
+    runStatus: '正常完成', pdms: '10% (100g · 批号A-01)', baseId: state.selectedBaseId,
+    foamVal: state.labFoam + ' mL', foamMethod: '泡沫法-2026-11-10',
+    craterVal: String(state.labCrater), craterStatus: '正常实测', verdict: '已归档沉淀', date: '2026-11-29'
+  });
+  state.documents.forEach(d => { if (d.status === '待核对') d.status = '已核对'; });
+  renderAll();
+  showToast(state.lang === 'zh' ? '项目已归档！实验记录已标记为「已归档沉淀」，所有资料均留存私有库。' : 'Archived in Private R&D Libraries!');
+}
+function openDocSummary(id) {
+  const d = state.documents.find(x => x.id === id);
+  if (!d) return;
+  openModal(d.name, `<p style="font-size:13.5px;color:var(--text-2);line-height:1.7;"><strong>文档类型：</strong>${d.docType}<br/><strong>关联对象：</strong>${d.linked}<br/><strong>证据层级：</strong>${d.tier}（${d.status}）<br/><strong>结构化提取摘要：</strong>${d.summary}</p>`);
+}
+function openLotModal(idx) {
+  const zh = state.lang === 'zh';
+  const m = state.materials[idx];
+  const lots = m.lots || [];
+  openModal(zh ? `来料批次与 COA 管理：${m.name} (${m.grade})` : `Incoming Lots & COA: ${m.name}`, `
+    <div style="margin-bottom:14px;">
+      ${lots.map(l => `<div class="tile" style="margin-bottom:8px;font-size:12.5px;"><strong>批号 ${l.lotNo}</strong> <span style="color:var(--muted);">(${l.received})</span><div style="color:var(--text-2);margin-top:3px;">${l.coaNote}</div></div>`).join('')}
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px;">${zh ? '+ 新增来料批次（自动沉淀至 material_lots）' : '+ Add Incoming Lot'}</div>
+      <div class="grid-2" style="gap:8px;margin-bottom:8px;">
+        <div><label class="field-label">${zh ? '批次号' : 'Lot No'}</label><input class="input" id="fl_no" value="${m.grade}-2611" /></div>
+        <div><label class="field-label">${zh ? '到货日期' : 'Received'}</label><input class="input" id="fl_dt" value="2026-11-29" /></div>
+      </div>
+      <div style="margin-bottom:10px;"><label class="field-label">${zh ? '本批 COA 实测差异/备注' : 'COA Override / Note'}</label><input class="input" id="fl_note" value="${zh ? 'COA 实测与主档一致，已归档原件' : 'Matches master spec'}" /></div>
+      <button class="btn btn-emerald" onclick="addMatLot(${idx})">${zh ? '保存来料批次' : 'Save Lot'}</button>
+    </div>
+  `);
+}
+function addMatLot(idx) {
+  const m = state.materials[idx];
+  if (!m.lots) m.lots = [];
+  const lotNo = document.getElementById('fl_no').value || 'NEW-LOT';
+  const received = document.getElementById('fl_dt').value || '2026-11-29';
+  const coaNote = document.getElementById('fl_note').value || 'COA 已核对';
+  m.lots.unshift({ lotNo, received, coaNote });
+  upsertDoc({ name: `${m.id}_${lotNo}_COA.pdf`, docType: '原料批次 COA', linked: `${m.id} 批号 ${lotNo}`, tier: '供应商声明', status: '已核对', summary: coaNote });
+  closeModal(); renderAll();
+  showToast(`已新增来料批次 ${lotNo}，并同步归档 COA 原件至「文档与证据资料库」！`);
+}
+function openBenchModal() {
+  const zh = state.lang === 'zh';
+  openModal(zh ? '新增对标竞品样本' : 'Add Benchmark Sample', `
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <div><label class="field-label">${zh ? '竞品编号' : 'Code'}</label><input class="input" id="fbn_c" value="DF-Y-B02" /></div>
+      <div><label class="field-label">${zh ? '品牌与型号' : 'Brand / Grade'}</label><input class="input" id="fbn_b" value="对标竞品 DF-Y（聚醚改性硅氧烷）" /></div>
+      <div><label class="field-label">${zh ? '表观与本体实测' : 'Observed'}</label><input class="input" id="fbn_o" value="半透明乳液，黏度 420 mPa·s" /></div>
+      <div><label class="field-label">${zh ? '第三方解析推测组成' : 'Lab Summary'}</label><input class="input" id="fbn_l" value="聚醚改性硅油 12–15% · 疏水二氧化硅 2%" /></div>
+    </div>
+    <button class="btn btn-emerald" onclick="state.benchmarks.push({code:document.getElementById('fbn_c').value,brand:document.getElementById('fbn_b').value,observed:document.getElementById('fbn_o').value,labSummary:document.getElementById('fbn_l').value,appPerf:'待测试',flagNote:'暂无异常'});closeModal();renderAll();showToast('新对标竞品已沉淀至「对标竞品库」！');">${zh ? '保存至对标竞品库' : 'Save Benchmark'}</button>
+  `);
+}
+function openDocModal() {
+  const zh = state.lang === 'zh';
+  openModal(zh ? '上传归档新资料至企业文档库' : 'Archive New Document', `
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <div><label class="field-label">${zh ? '文件名' : 'Filename'}</label><input class="input" id="fdc_n" value="Silica_B_MSDS_2026.pdf" /></div>
+      <div><label class="field-label">${zh ? '文档类型' : 'Doc Type'}</label><input class="input" id="fdc_t" value="安全数据表 MSDS" /></div>
+      <div><label class="field-label">${zh ? '关联对象' : 'Linked To'}</label><input class="input" id="fdc_l" value="MAT-002 (疏水气相二氧化硅)" /></div>
+      <div><label class="field-label">${zh ? '摘要说明' : 'Summary'}</label><input class="input" id="fdc_s" value="粉尘防护要求与储存防潮说明。" /></div>
+    </div>
+    <button class="btn btn-emerald" onclick="upsertDoc({name:document.getElementById('fdc_n').value,docType:document.getElementById('fdc_t').value,linked:document.getElementById('fdc_l').value,tier:'供应商声明',status:'已核对',summary:document.getElementById('fdc_s').value});closeModal();renderAll();showToast('资料已归档至「文档与证据资料库」！');">${zh ? '归档入库' : 'Archive'}</button>
+  `);
+}
+
+function openModal(title, html) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+function openCite(key) {
+  const zh = state.lang === 'zh';
+  const body = key === 'lab'
+    ? (zh ? '<strong>来源：</strong>Lab_Analysis_DF-X.pdf (第 1 页)<br/><strong>原文：</strong>FTIR (2960/1260/1090 cm⁻¹) 与 TGA 推测 PDMS 8–12%、二氧化硅 1–2%、非离子乳化剂 2–3%。' : 'Lab_Analysis_DF-X.pdf (P1): FTIR/TGA suggests 8–12% PDMS, 1–2% silica, 2–3% emulsifier.')
+    : (zh ? '<strong>来源：</strong>本企业实测 APP008（泡沫法-2026-11-10）<br/><strong>数据：</strong>残余泡沫均值 34 mL（超标 +14 mL），缩孔 1 个。支持将 PDMS 提量至 10%。' : 'APP008 Actual: Foam 34 mL (+14 mL over target), 1 crater.');
+  openModal(zh ? '证据原文溯源' : 'Evidence Citation', `<p style="font-size:13.5px;color:var(--text-2);line-height:1.7;">${body}</p>`);
+}
+
+function openMatModal(idx) {
+  const zh = state.lang === 'zh';
+  const isNew = idx === -1;
+  const m = isNew ? { id: 'MAT-00' + (state.materials.length + 1), name: '', grade: '', supplier: '', role: '消泡活性物', active: 100, solid: '', density: '', price: 30, specName: '运动黏度', specVal: '', specUnit: 'mm²/s', specCond: '25°C', source: '供应商TDS' } : state.materials[idx];
+  openModal(isNew ? (zh ? '新增企业原料（支持 TDS 自动预填）' : 'Add Raw Material') : (zh ? `编辑原料：${m.id}` : `Edit ${m.id}`), `
+    ${isNew ? `<div style="margin-bottom:14px;"><button class="btn btn-sm btn-accent" onclick="autoFillMatFromTds()">${zh ? '模拟上传 TDS PDF → AI 一键预填以下字段' : 'Simulate TDS PDF → AI Auto-Fill'}</button></div>` : ''}
+    <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+      <div><label class="field-label">${zh ? '原料名称' : 'Name'}</label><input class="input" id="fm_name" value="${m.name}" /></div>
+      <div><label class="field-label">${zh ? '牌号' : 'Grade'}</label><input class="input" id="fm_grade" value="${m.grade}" /></div>
+      <div><label class="field-label">${zh ? '供应商' : 'Supplier'}</label><input class="input" id="fm_sup" value="${m.supplier}" /></div>
+      <div><label class="field-label">${zh ? '功能角色标签' : 'Role'}</label><input class="input" id="fm_role" value="${m.role}" /></div>
+      <div><label class="field-label">${zh ? '有效成分 (%)' : 'Active %'}</label><input class="input" id="fm_act" value="${m.active}" /></div>
+      <div><label class="field-label">${zh ? '参考单价 (元/kg)' : 'Price'}</label><input class="input" id="fm_price" value="${m.price}" /></div>
+      <div><label class="field-label">${zh ? '关键规格名称' : 'Spec Name'}</label><input class="input" id="fm_sn" value="${m.specName}" /></div>
+      <div><label class="field-label">${zh ? '规格数值与单位' : 'Spec Value'}</label><input class="input" id="fm_sv" value="${m.specVal}" /></div>
+    </div>
+    <button class="btn btn-emerald" onclick="saveMat(${idx})">${zh ? '保存至企业原料库' : 'Save Material'}</button>
+  `);
+}
+function autoFillMatFromTds() {
+  document.getElementById('fm_name').value = '聚醚改性聚硅氧烷';
+  document.getElementById('fm_grade').value = 'BYK-Demo-024';
+  document.getElementById('fm_sup').value = '示例供应商丁';
+  document.getElementById('fm_role').value = '高效有机硅消泡剂';
+  document.getElementById('fm_act').value = '98';
+  document.getElementById('fm_price').value = '48';
+  document.getElementById('fm_sn').value = '运动黏度';
+  document.getElementById('fm_sv').value = '650';
+  showToast('AI 已从 TDS PDF 自动提取并预填全部结构化字段！');
+}
+function saveMat(idx) {
+  const item = {
+    id: idx === -1 ? 'MAT-00' + (state.materials.length + 1) : state.materials[idx].id,
+    name: document.getElementById('fm_name').value || '未命名原料',
+    grade: document.getElementById('fm_grade').value || '标准',
+    supplier: document.getElementById('fm_sup').value || '内部',
+    role: document.getElementById('fm_role').value || '助剂',
+    active: document.getElementById('fm_act').value,
+    solid: idx === -1 ? '' : state.materials[idx].solid,
+    density: idx === -1 ? '' : state.materials[idx].density,
+    price: document.getElementById('fm_price').value || 0,
+    specName: document.getElementById('fm_sn').value || '关键指标',
+    specVal: document.getElementById('fm_sv').value || '—',
+    specUnit: idx === -1 ? 'mm²/s' : state.materials[idx].specUnit,
+    specCond: '25°C', source: '人工/TDS核对'
+  };
+  if (idx === -1) state.materials.push(item); else state.materials[idx] = item;
+  closeModal(); renderAll();
+  showToast(state.lang === 'zh' ? `原料 ${item.id} 已保存并同步至全系统！` : `Saved ${item.id}!`);
+}
+
+function openBaseModal() {
+  const zh = state.lang === 'zh';
+  openModal(zh ? '新增基础涂料母批模板' : 'Add Base Coating Template', `
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <div><label class="field-label">${zh ? '母批编号' : 'Template ID'}</label><input class="input" id="fb_id" value="BASE-EPOXY-PRIMER-V1" /></div>
+      <div><label class="field-label">${zh ? '应用体系名称' : 'System Name'}</label><input class="input" id="fb_name" value="水性环氧防锈底漆母批" /></div>
+      <div><label class="field-label">${zh ? '基础原料配方摘要' : 'Base Formula Summary'}</label><input class="input" id="fb_sum" value="环氧乳液 450g · 磷酸锌 120g · 滑石粉 100g · 去离子水 328g" /></div>
+    </div>
+    <button class="btn btn-emerald" onclick="state.baseCoatings.push({id:document.getElementById('fb_id').value,name:document.getElementById('fb_name').value,totalG:998,summary:document.getElementById('fb_sum').value});closeModal();renderAll();showToast('新基础涂料母批已入库，M7 中可立即一键引用！');">${zh ? '保存母批模板' : 'Save Template'}</button>
+  `);
+}
+
+function openMethModal() {
+  const zh = state.lang === 'zh';
+  openModal(zh ? '新建测试方法版本（绝不覆盖历史）' : 'Add Versioned Test Method', `
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <div><label class="field-label">${zh ? '方法名称 + 日期' : 'Method Version ID'}</label><input class="input" id="fme_id" value="泡沫法-2026-12-01" /></div>
+      <div><label class="field-label">${zh ? '测试指标' : 'Metric'}</label><input class="input" id="fme_m" value="残余泡沫体积" /></div>
+      <div><label class="field-label">${zh ? '变更后的操作条件' : 'Updated Conditions'}</label><input class="input" id="fme_c" value="25°C，高速分散 3000 rpm 搅拌 3 min，静置 5 min 读总体积" /></div>
+    </div>
+    <button class="btn btn-emerald" onclick="state.methods.push({id:document.getElementById('fme_id').value,metric:document.getElementById('fme_m').value,target:'应用液体',cond:document.getElementById('fme_c').value,unit:'mL'});closeModal();renderAll();showToast('新方法版本已创建，历史实验仍绑定旧版本！');">${zh ? '创建新版本' : 'Create Version'}</button>
+  `);
+}
+
+renderAll();
+</script>
+</body>
+</html>
