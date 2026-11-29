@@ -22,6 +22,7 @@
 
 | 模块分类 | 文档链接（中 / 英） | 用途说明 |
 | :--- | :--- | :--- |
+| **交互式原型** | [在线体验 Demo（GitHub Pages）](https://stone441.github.io/chemai-rd-platform/) · [源码 HTML](docs/demo/index.html) | 中英双语端到端演示（M1–M8 闭环 + 6 个企业私有研发库） |
 | **系统架构图** | [全景图](docs/assets/01_system_overview_zh.drawio.png) · [4 泳道图](docs/assets/02_swimlane_workflow_zh.drawio.png) · [Draw.io](docs/assets/architecture_zh.drawio) | 系统全景与 4 泳道分工可视化图表（GitHub 可直接预览） |
 | **模块功能说明** | [架构与模块说明](docs/zh/01_architecture_modules.md) · [EN](docs/en/01_architecture_modules.md) | 详述 M1–M8 模块定位、左右对照核对页、AI 解析报告查错与防呆红线 |
 | **数据库设计** | [数据库 ER 规范](docs/zh/02_database_schema.md) · [EN](docs/en/02_database_schema.md) | ER 关系图与 12 张核心表（6 张共享资产库 + 6 张工作流表）字段规范 |
